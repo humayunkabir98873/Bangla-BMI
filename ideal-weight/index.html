@@ -244,7 +244,7 @@ const height = parseFloat(document.getElementById('height').value);
 const gender = document.querySelector('input[name="gender"]:checked').value;
 const actualWeight = parseFloat(document.getElementById('actualWeight').value);
 
-if (!height) return;
+if (!height || height <= 0) return;
 
 let idealWeight;
 if (gender === 'male') {
@@ -262,7 +262,7 @@ const comparisonSection = document.getElementById('comparisonSection');
 const weightBar = document.getElementById('weightBar');
 const statusLabel = document.getElementById('statusLabel');
 
-if (actualWeight) {
+if (actualWeight && actualWeight > 0) {
 comparisonSection.classList.remove('hidden');
 comparisonSection.classList.add('block');
 
