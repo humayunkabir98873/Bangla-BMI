@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<title>বাংলা বিএমআই — আদর্শ ওজন ক্যালকুলেটর | Bangla BMI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "primary": "#005e53", "primary-fixed-dim": "#7ad7c6",
+        "on-secondary": "#ffffff", "error": "#ba1a1a",
+        "on-tertiary-fixed-variant": "#852300", "on-primary": "#ffffff",
+        "surface-tint": "#006b5e", "on-secondary-fixed-variant": "#3a4a49",
+        "on-primary-fixed": "#00201b", "surface": "#f9f9ff",
+        "surface-container-lowest": "#ffffff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+.bmi-gradient {
+    background: linear-gradient(135deg, #00796b 0%, #005e53 100%);
+}
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 94, 83, 0.1);
+}
+</style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/ideal-weight/">ওজন</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-primary font-bold" href="/ideal-weight/">আদর্শ ওজন</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-12 md:py-16 px-margin-mobile">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">আদর্শ ওজন ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">আপনার উচ্চতা অনুযায়ী স্বাস্থ্যকর ওজনের সীমা নির্ণয় করুন</p>
+</section>
+
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop -mt-8 relative z-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-5">
+<div class="glass-card rounded-xl p-stack-lg shadow-lg">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">edit_note</span>
+আপনার তথ্য দিন
+</h2>
+<form class="space-y-6" id="idealForm">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">লিঙ্গ</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer">
+<input checked class="hidden peer" name="gender" type="radio" value="male"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">male</span> পুরুষ
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="gender" type="radio" value="female"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">female</span> নারী
+</div>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="height">আপনার উচ্চতা (সেমি)</label>
+<div class="relative">
+<input class="w-full h-14 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="height" placeholder="যেমন: ১৭০" required step="0.1" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="actualWeight">আপনার বর্তমান ওজন (কেজি) — ঐচ্ছিক</label>
+<div class="relative">
+<input class="w-full h-14 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="actualWeight" placeholder="যেমন: ৭৫" step="0.1" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+<button class="w-full h-14 bg-primary text-on-primary rounded-lg font-headline-sm text-headline-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition-all" type="submit">ফলাফল দেখুন</button>
+</form>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-sm border border-outline-variant/20 h-full flex flex-col justify-center" id="resultCard">
+<div class="space-y-6 text-center" id="initialState">
+<div class="w-20 h-20 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-primary text-4xl">balance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface-variant">এখনও কোনো হিসাব করা হয়নি</h3>
+<p class="font-body-md text-body-md text-on-surface-variant/70">বামে আপনার উচ্চতা প্রদান করুন</p>
+</div>
+<div class="hidden w-full space-y-6" id="resultState">
+<div class="bg-primary-container/10 rounded-xl p-6 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">আপনার আদর্শ ওজনের সীমা</p>
+<h4 class="font-display-lg text-display-lg text-primary" id="idealRange">--</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">কেজি</p>
+</div>
+<div class="bg-surface-container rounded-xl p-6" id="comparisonSection">
+<p class="font-label-md text-label-md text-on-surface-variant mb-3">বর্তমান ওজনের তুলনা</p>
+<div class="relative h-4 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-700" id="weightBar" style="width: 0%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="statusLabel">--</span>
+</div>
+</div>
+<div class="bg-surface-container-highest rounded-xl p-6">
+<h5 class="font-headline-sm text-headline-sm text-primary mb-2">স্বাস্থ্যকর ওজনের পরামর্শ</h5>
+<p class="font-body-md text-body-md text-on-surface-variant" id="weightAdvice">আপনার উচ্চতা অনুযায়ী স্বাস্থ্যকর ওজনের সীমা এখানে দেখানো হবে।</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg mt-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-highest rounded-xl p-stack-lg border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">আদর্শ ওজন কী?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">আদর্শ ওজন হলো সেই ওজনের সীমা যা আপনার উচ্চতার জন্য স্বাস্থ্যকর হিসেবে বিবেচিত। এটি BMI ক্যাটাগরির "সুস্থ ওজন" (১৮.৫-২২.৯) রেঞ্জের সাথে সামঞ্জস্যপূর্ণ। নিয়মিত ব্যায়াম ও সঠিক খাদ্যাভাসের মাধ্যমে আপনি আপনার আদর্শ ওজন বজায় রাখতে পারেন।</p>
+</div>
+<div class="bg-surface-container-highest rounded-xl p-stack-lg border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">কেন আদর্শ ওজন গুরুত্বপূর্ণ?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">স্বাস্থ্যকর ওজন বজায় রাখলে ডায়াবেটিস, উচ্চ রক্তচাপ, হৃদরোগ এবং অন্যান্য দীর্ঘমেয়াদী রোগের ঝুঁকি কমে। এশিয়ান স্ট্যান্ডার্ড অনুযায়ী বাংলাদেশিদের জন্য সঠিক ওজন সীমা নির্ধারণ করা হয়েছে।</p>
+</div>
+</div>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop pb-stack-lg">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-stack-md rounded-xl flex gap-4 items-start border border-tertiary/10">
+<span class="material-symbols-outlined mt-1 shrink-0">info</span>
+<p class="font-body-md text-body-md">সতর্কতা: এই তথ্যগুলো শুধুমাত্র সাধারণ শিক্ষার উদ্দেশ্যে। এটি কোনো চিকিৎসা পরামর্শ নয়। গর্ভবতী মহিলা, শিশু বা পেশাদার ক্রীড়াবিদদের ক্ষেত্রে এই পরিমাপ ভিন্ন হতে পারে।</p>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-2 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="#">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="#">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('idealForm').addEventListener('submit', function(e) {
+e.preventDefault();
+
+const height = parseFloat(document.getElementById('height').value);
+const gender = document.querySelector('input[name="gender"]:checked').value;
+const actualWeight = parseFloat(document.getElementById('actualWeight').value);
+
+if (!height) return;
+
+let idealWeight;
+if (gender === 'male') {
+idealWeight = 50 + 0.9 * (height - 152);
+} else {
+idealWeight = 45.5 + 0.9 * (height - 152);
+}
+
+const rangeMin = Math.round((idealWeight * 0.9) * 10) / 10;
+const rangeMax = Math.round((idealWeight * 1.1) * 10) / 10;
+
+document.getElementById('idealRange').innerText = rangeMin + ' - ' + rangeMax;
+
+const comparisonSection = document.getElementById('comparisonSection');
+const weightBar = document.getElementById('weightBar');
+const statusLabel = document.getElementById('statusLabel');
+
+if (actualWeight) {
+comparisonSection.classList.remove('hidden');
+comparisonSection.classList.add('block');
+
+let statusText, barPercent, statusColor;
+if (actualWeight < rangeMin) {
+statusText = 'আদর্শ ওজনের চেয়ে কম';
+statusColor = 'text-tertiary';
+barPercent = (actualWeight / rangeMax) * 100;
+weightBar.className = 'absolute top-0 left-0 h-full bg-tertiary rounded-full transition-all duration-700';
+document.getElementById('weightAdvice').innerText = 'আপনার ওজন আদর্শের চেয়ে কম। পুষ্টিকর খাবার গ্রহণ এবং নিয়মিত স্বাস্থ্য পরীক্ষা করান।';
+} else if (actualWeight > rangeMax) {
+statusText = 'আদর্শ ওজনের চেয়ে বেশি';
+statusColor = 'text-error';
+barPercent = Math.min((actualWeight / (rangeMax * 1.5)) * 100, 100);
+weightBar.className = 'absolute top-0 left-0 h-full bg-error rounded-full transition-all duration-700';
+document.getElementById('weightAdvice').innerText = 'আপনার ওজন আদর্শের চেয়ে বেশি। সুষম খাদ্যাভাস ও নিয়মিত ব্যায়ামের মাধ্যমে ওজন কমানোর পরিকল্পনা করুন।';
+} else {
+statusText = 'আপনার ওজন আদর্শ সীমার মধ্যে আছে';
+statusColor = 'text-primary';
+barPercent = 50;
+weightBar.className = 'absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-700';
+document.getElementById('weightAdvice').innerText = 'অভিনন্দন! আপনার ওজন আদর্শ সীমার মধ্যে আছে। এই অবস্থা বজায় রাখতে নিয়মিত ব্যায়াম ও সঠিক খাদ্যাভাস চালিয়ে যান।';
+}
+statusLabel.className = 'font-label-sm text-label-sm ' + statusColor;
+statusLabel.innerText = statusText;
+weightBar.style.width = Math.min(barPercent, 100) + '%';
+} else {
+comparisonSection.classList.add('hidden');
+comparisonSection.classList.remove('block');
+document.getElementById('weightAdvice').innerText = 'আপনার উচ্চতা অনুযায়ী আদর্শ ওজনের সীমা উপরে দেওয়া আছে। বর্তমান ওজন যোগ করে তুলনা করতে পারেন।';
+}
+
+document.getElementById('initialState').classList.add('hidden');
+document.getElementById('resultState').classList.remove('hidden');
+
+if (window.innerWidth < 1024) {
+document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+});
+</script>
+</body>
+</html>
