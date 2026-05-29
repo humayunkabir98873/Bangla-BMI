@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="bn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<title>বাংলা বিএমআই — ক্যালরি ও বিএমআর ক্যালকুলেটর | Bangla BMI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d9e3f9",
+                    "primary-fixed": "#97f3e2",
+                    "secondary-fixed": "#d4e6e5",
+                    "secondary-fixed-dim": "#b8cac9",
+                    "on-error": "#ffffff",
+                    "surface-container": "#e7eeff",
+                    "surface-container-high": "#dee8ff",
+                    "outline-variant": "#bdc9c5",
+                    "on-tertiary-container": "#ffe8e2",
+                    "surface-variant": "#d9e3f9",
+                    "tertiary-fixed": "#ffdbd0",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-low": "#f0f3ff",
+                    "on-error-container": "#93000a",
+                    "primary": "#005e53",
+                    "primary-fixed-dim": "#7ad7c6",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#852300",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#006b5e",
+                    "on-secondary-fixed-variant": "#3a4a49",
+                    "on-primary-fixed": "#00201b",
+                    "surface": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#6e7a76",
+                    "on-secondary-fixed": "#0e1e1e",
+                    "surface-bright": "#f9f9ff",
+                    "on-surface": "#121c2c",
+                    "background": "#f9f9ff",
+                    "on-primary-fixed-variant": "#005047",
+                    "primary-container": "#00796b",
+                    "on-surface-variant": "#3e4946",
+                    "inverse-primary": "#7ad7c6",
+                    "tertiary-fixed-dim": "#ffb59f",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#9a2a00",
+                    "on-tertiary-fixed": "#3a0a00",
+                    "on-secondary-container": "#576867",
+                    "tertiary-container": "#bd4117",
+                    "secondary-container": "#d4e6e5",
+                    "surface-dim": "#d0daf0",
+                    "on-primary-container": "#a1feec",
+                    "secondary": "#516161",
+                    "inverse-surface": "#273141",
+                    "on-background": "#121c2c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max-width": "1200px",
+                    "stack-md": "16px",
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "unit": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "body-md": ["Hind Siliguri"],
+                    "display-lg-mobile": ["Hind Siliguri"],
+                    "headline-md": ["Hind Siliguri"],
+                    "headline-sm": ["Hind Siliguri"],
+                    "display-lg": ["Hind Siliguri"],
+                    "body-lg": ["Hind Siliguri"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-sm": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "52px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Hind Siliguri', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<a href="/"><div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">
+                বাংলা বিএমআই
+            </div></a>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/water/">পানি</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/ideal-weight/">ওজন</a>
+</nav>
+<div class="flex items-center gap-4"></div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen z-40 hidden md:flex flex-col py-stack-lg bg-surface-container-low dark:bg-surface-dim shadow-md w-64 rounded-r-xl mt-20">
+<div class="px-6 mb-8">
+<h3 class="text-primary font-headline-sm text-headline-sm">ট্রেন্ডিং টুলস</h3>
+<p class="text-on-surface-variant font-body-md text-body-md opacity-70">জনপ্রিয় ক্যালকুলেটর সমূহ</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">child_care</span>
+<span class="font-body-md">গর্ভাবস্থা ক্যালকুলেটর</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-body-md">ওষুধের মাত্রা</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-body-md">ক্যালরি চার্ট</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full py-2 border border-primary text-primary rounded-lg font-label-md hover:bg-primary hover:text-on-primary transition-all">সবগুলো দেখুন</button>
+</div>
+</aside>
+<main class="flex-1 md:ml-64 px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max-width mx-auto w-full">
+<!-- Hero / Title Section -->
+<section class="mb-stack-lg text-center md:text-left">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2">ক্যালরি ও বিএমআর ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">আপনার শরীরের দৈনিক শক্তির চাহিদা এবং বিশ্রামরত অবস্থায় ক্যালরি পোড়ানোর হার নির্ণয় করুন। একটি সুস্থ জীবনধারা বজায় রাখতে আজই হিসেব করুন।</p>
+</section>
+<!-- Main Calculator Layout: Bento Grid Style -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Input Card -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl shadow-sm border border-outline-variant/30 sticky top-24">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">edit_note</span>
+                        আপনার তথ্য দিন
+                    </h2>
+<form class="space-y-stack-md" id="calc-form">
+<!-- Gender Selection -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">লিঙ্গ</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer group">
+<input checked="" class="hidden peer" name="gender" type="radio" value="male"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">male</span> পুরুষ
+                                    </div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="gender" type="radio" value="female"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">female</span> নারী
+                                    </div>
+</label>
+</div>
+</div>
+<!-- Age, Weight, Height Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="age">বয়স (বছর)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none" id="age" type="number" value="25"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="weight">ওজন (কেজি)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none" id="weight" type="number" value="70"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="height">উচ্চতা (সেমি)</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none" id="height" type="number" value="170"/>
+</div>
+<!-- Activity Level -->
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="activity">অ্যাক্টিভিটি লেভেল</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none" id="activity">
+<option value="1.2">বসে থাকা (Sedentary)</option>
+<option value="1.375">সামান্য পরিশ্রমী (Lightly Active)</option>
+<option selected="" value="1.55">মাঝারি পরিশ্রমী (Moderately Active)</option>
+<option value="1.725">খুব পরিশ্রমী (Very Active)</option>
+<option value="1.9">অত্যন্ত পরিশ্রমী (Extra Active)</option>
+</select>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-sm text-headline-sm hover:bg-primary-container transition-all shadow-md active:scale-95 mt-4" onclick="calculate()" type="button">হিসেব করুন</button>
+</form>
+</div>
+</div>
+<!-- Results Section -->
+<div class="lg:col-span-7 space-y-gutter">
+<!-- BMR & Maintenance Bento Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- BMR Score -->
+<div class="bg-primary-container text-on-primary-container p-stack-lg rounded-xl shadow-lg relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md opacity-80 mb-1">আপনার বিএমআর (BMR) স্কোর</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg" id="bmr-score">১৬৫০</span>
+<span class="font-body-md">ক্যালরি/দিন</span>
+</div>
+<p class="mt-4 font-body-md opacity-90 leading-relaxed">সম্পূর্ণ বিশ্রামরত অবস্থায় আপনার শরীরের এই পরিমাণ শক্তি প্রয়োজন।</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10 group-hover:scale-110 transition-transform">vital_signs</span>
+</div>
+<!-- Maintenance Calories -->
+<div class="bg-surface-container-high p-stack-lg rounded-xl shadow-sm border border-primary/10 relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-primary mb-1">মেনটেন্যান্স ক্যালরি (TDEE)</p>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-primary" id="tdee-score">২৫৫৮</span>
+<span class="font-body-md text-primary">ক্যালরি/দিন</span>
+</div>
+<p class="mt-4 font-body-md text-on-surface-variant leading-relaxed">বর্তমান ওজন বজায় রাখতে দৈনিক এই পরিমাণ ক্যালরি গ্রহণ করুন।</p>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl text-primary opacity-5 group-hover:scale-110 transition-transform">restaurant</span>
+</div>
+</div>
+<!-- Weight Goals Grid -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="p-6 border-b border-outline-variant/20 bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-primary">ওজন নিয়ন্ত্রণের পরিকল্পনা</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<!-- Weight Loss -->
+<div class="p-8 border-r border-outline-variant/20 group hover:bg-error-container/10 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">trending_down</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">ওজন কমাতে চাইলে</h4>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface rounded-lg">
+<span class="font-body-md">ধীর গতিতে (০.২৫ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-error" id="loss-slow">২৩০৮</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-error/5 rounded-lg border border-error/10">
+<span class="font-body-md font-medium">সাধারণ (০.৫ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-error" id="loss-med">২০৫৮</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface rounded-lg">
+<span class="font-body-md">দ্রুত গতিতে (১ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-error" id="loss-fast">১৫৫৮</span>
+</div>
+</div>
+</div>
+<!-- Weight Gain -->
+<div class="p-8 group hover:bg-primary-container/5 transition-colors">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">ওজন বাড়াতে চাইলে</h4>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 bg-surface rounded-lg">
+<span class="font-body-md">ধীর গতিতে (০.২৫ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-primary" id="gain-slow">২৮০৮</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-primary-container/5 rounded-lg border border-primary/10">
+<span class="font-body-md font-medium">সাধারণ (০.৫ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-primary" id="gain-med">৩০৫৮</span>
+</div>
+<div class="flex justify-between items-center p-3 bg-surface rounded-lg">
+<span class="font-body-md">দ্রুত গতিতে (১ কেজি/সপ্তাহ)</span>
+<span class="font-bold text-primary" id="gain-fast">৩৫৫৮</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Banner -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-stack-md rounded-xl flex gap-4 items-start border border-tertiary/10">
+<span class="material-symbols-outlined mt-1">info</span>
+<div>
+<p class="font-label-md text-label-md font-bold mb-1">সতর্কতা ও পরামর্শ</p>
+<p class="font-body-md opacity-90 text-sm">এই হিসেবটি সাধারণ গাণিতিক সূত্রের উপর ভিত্তি করে তৈরি। গর্ভবতী নারী, শিশু অথবা বিশেষ শারীরিক অবস্থা থাকলে খাদ্যতালিকায় পরিবর্তনের আগে অবশ্যই একজন নিবন্ধিত পুষ্টিবিদ বা চিকিৎসকের পরামর্শ নিন।</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Educational Section -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-md">বিএমআর এবং টিডিইই কি?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">বাসাল মেটাবলিক রেট (BMR)</h3>
+<p class="font-body-md text-on-surface-variant">BMR হলো আপনার শরীরের সেই শক্তির পরিমাণ যা বিশ্রামরত অবস্থায় মৌলিক কাজগুলো (যেমন: শ্বাস নেওয়া, রক্ত সঞ্চালন, কোষ উৎপাদন) সম্পন্ন করতে প্রয়োজন হয়। আপনি যদি সারাদিন বিছানায় শুয়ে থাকেন, তবুও আপনার শরীর এই ক্যালরি ব্যয় করবে।</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">টোটাল ডেইলি এনার্জি এক্সপেন্ডিচার (TDEE)</h3>
+<p class="font-body-md text-on-surface-variant">TDEE হলো আপনার বিএমআর এবং সারাদিনের শারীরিক কার্যকলাপের সমষ্টি। অর্থাৎ এটিই আপনার প্রকৃত দৈনিক ক্যালরি চাহিদা। ওজন বজায় রাখা, কমানো বা বাড়ানোর জন্য এই মানটিই সবচেয়ে গুরুত্বপূর্ণ গাইড হিসেবে কাজ করে।</p>
+</div>
+</div>
+</section>
+<!-- Dynamic Content Section / Health Guide -->
+<section class="mt-stack-lg bg-surface-container-highest/30 rounded-3xl p-margin-mobile md:p-margin-desktop">
+<div class="flex flex-col md:flex-row gap-gutter items-center">
+<div class="flex-1">
+<h2 class="font-display-lg-mobile md:font-headline-md text-display-lg-mobile md:text-headline-md text-primary mb-4">সুস্থ থাকতে আজই পরিকল্পনা শুরু করুন</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        শুধুমাত্র ক্যালরি গণনা করাই যথেষ্ট নয়। সঠিক পুষ্টি এবং নিয়মিত ব্যায়ামের সমন্বয় আপনার স্বাস্থ্যকে আমূল বদলে দিতে পারে। আমাদের বিশেষজ্ঞ টিমের তৈরি গাইডগুলো পড়ুন।
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md hover:bg-primary-container transition-all">ডায়েট প্ল্যান দেখুন</button>
+<button class="bg-surface text-primary border border-primary px-8 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all">ব্যায়াম গাইড</button>
+</div>
+</div>
+<div class="flex-1 w-full max-w-md">
+<img alt="Healthy Lifestyle" class="rounded-2xl shadow-xl w-full h-64 object-cover" data-alt="A cinematic, high-quality photograph showing a vibrant, healthy breakfast spread with fresh fruits, yogurt, and whole grains on a minimalist light-colored table. Beside the meal sits a sleek modern fitness tracker and a glass of water. The scene is bathed in bright, soft morning sunlight coming through a large window, creating a refreshing and motivational atmosphere of wellness. The color palette features clean whites, soft teals, and vibrant natural fruit colors, emphasizing a professional health and fitness aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDi4qpyqqI_sskiWv_sE7Bu8lEPXG9O-HoeNGCOwE_oDK7kbqva2C76_wbeWythSHEJknbDaTXtElaiI9kJzfNEVRygy6EyhXo-ppoOPT8FDA9Qzgch29ndC3VgmreegfTAu0Y-pebFKyNh8OQXXP4TlbnpKW7jvvH0creS03rSPS-55jN91g2TgaFEBmcoSegrZbEhymcmKDrhv1mTfvnGIwhxHb2zu6Jh-XmON7vZ_IDHd9I7mKzOuxHhJmQZjYyA1MnbvJ3nEw"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter max-w-container-max-width mx-auto">
+<div class="flex flex-col items-center md:items-start">
+<div class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-bold mb-2">বাংলা বিএমআই</div>
+<p class="font-label-md text-label-md text-on-surface-variant text-center md:text-left">© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।</p>
+</div>
+<div class="flex gap-gutter flex-wrap justify-center">
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">সাধারণ জিজ্ঞাসা</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">ব্যাখ্যা ও নির্দেশিকা</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">গোপনীয়তা নীতি</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">যোগাযোগ</a>
+</div>
+</div>
+</footer>
+<script>
+        function calculate() {
+            const age = parseFloat(document.getElementById('age').value);
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+
+            if (!age || !weight || !height) return;
+
+            // BMR Calculation (Mifflin-St Jeor Equation)
+            let bmr;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            const tdee = Math.round(bmr * activity);
+            const finalBmr = Math.round(bmr);
+
+            // Update DOM
+            document.getElementById('bmr-score').innerText = finalBmr;
+            document.getElementById('tdee-score').innerText = tdee;
+
+            // Weight Loss
+            document.getElementById('loss-slow').innerText = Math.round(tdee - 250);
+            document.getElementById('loss-med').innerText = Math.round(tdee - 500);
+            document.getElementById('loss-fast').innerText = Math.round(tdee - 1000);
+
+            // Weight Gain
+            document.getElementById('gain-slow').innerText = Math.round(tdee + 250);
+            document.getElementById('gain-med').innerText = Math.round(tdee + 500);
+            document.getElementById('gain-fast').innerText = Math.round(tdee + 1000);
+
+            // Visual feedback - simple scroll to results for mobile
+            if(window.innerWidth < 768) {
+                document.getElementById('bmr-score').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Initialize calculation on load
+        window.onload = calculate;
+    </script>
+</body></html>
