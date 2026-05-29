@@ -114,6 +114,17 @@
             -webkit-backdrop-filter: blur(12px);
         }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ক্যালরি ও বিএমআর ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "বাংলাদেশিদের জন্য দৈনিক ক্যালরি চাহিদা ও বেসাল মেটাবলিক রেট নির্ণয় করুন। মিফলিন-সেন্ট জিয়র ফর্মুলা ও পাঁচটি কার্যকলাপ স্তর।",
+  "url": "https://banglabmi.com/calorie/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Calorie and BMR Calculator" }
+}
+</script>
 </head>
 <body class="bg-background text-on-background min-h-screen flex flex-col">
 <!-- TopAppBar -->
@@ -128,6 +139,9 @@
 <a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/water/">পানি</a>
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors" href="/blog/">ব্লগ</a>
 </nav>
 <div class="flex items-center gap-4"></div>
 </div>
@@ -139,17 +153,21 @@
 <p class="text-on-surface-variant font-body-md text-body-md opacity-70">জনপ্রিয় ক্যালকুলেটর সমূহ</p>
 </div>
 <nav class="flex-1 space-y-1">
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="/pregnancy/">
 <span class="material-symbols-outlined">child_care</span>
 <span class="font-body-md">গর্ভাবস্থা ক্যালকুলেটর</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="/medicine/">
 <span class="material-symbols-outlined">medical_services</span>
 <span class="font-body-md">ওষুধের মাত্রা</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 duration-200 ease-in-out" href="#">
-<span class="material-symbols-outlined">calculate</span>
-<span class="font-body-md">ক্যালরি চার্ট</span>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="/dengue/">
+<span class="material-symbols-outlined">coronavirus</span>
+<span class="font-body-md">ডেঙ্গু টুলস</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200 ease-in-out" href="/health-score/">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span class="font-body-md">স্বাস্থ্য স্কোর</span>
 </a>
 </nav>
 <div class="p-4">
@@ -336,8 +354,8 @@
                         শুধুমাত্র ক্যালরি গণনা করাই যথেষ্ট নয়। সঠিক পুষ্টি এবং নিয়মিত ব্যায়ামের সমন্বয় আপনার স্বাস্থ্যকে আমূল বদলে দিতে পারে। আমাদের বিশেষজ্ঞ টিমের তৈরি গাইডগুলো পড়ুন।
                     </p>
 <div class="flex flex-wrap gap-4">
-<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-md hover:bg-primary-container transition-all">ডায়েট প্ল্যান দেখুন</button>
-<button class="bg-surface text-primary border border-primary px-8 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all">ব্যায়াম গাইড</button>
+<a href="/diet-plan/" class="inline-block bg-primary text-on-primary px-8 py-3 rounded-full font-label-md hover:bg-primary-container transition-all">ডায়েট প্ল্যান দেখুন</a>
+<a href="/exercise-guide/" class="inline-block bg-surface text-primary border border-primary px-8 py-3 rounded-full font-label-md hover:bg-primary/5 transition-all">ব্যায়াম গাইড</a>
 </div>
 </div>
 <div class="flex-1 w-full max-w-md">
@@ -354,10 +372,28 @@
 <p class="font-label-md text-label-md text-on-surface-variant text-center md:text-left">© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।</p>
 </div>
 <div class="flex gap-gutter flex-wrap justify-center">
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/medicine/">ওষুধ</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/dengue/">ডেঙ্গু</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/sleep/">ঘুম</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/heart-age/">হৃদয় বয়স</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/child-health/">শিশু স্বাস্থ্য</a>
+</div>
+<div class="flex gap-gutter flex-wrap justify-center">
 <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">সাধারণ জিজ্ঞাসা</a>
 <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">ব্যাখ্যা ও নির্দেশিকা</a>
-<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">গোপনীয়তা নীতি</a>
-<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="#">যোগাযোগ</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="/contact/">যোগাযোগ</a>
+</div>
+<div class="flex gap-gutter flex-wrap justify-center mt-2">
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all underline underline-offset-4" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
 </div>
 </div>
 </footer>

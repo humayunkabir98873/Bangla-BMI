@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="bn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>গর্ভাবস্থা ক্যালকুলেটর | সুস্থতা গাইড</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 94, 83, 0.1);
+        }
+    </style>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d9e3f9",
+                        "primary-fixed": "#97f3e2",
+                        "secondary-fixed": "#d4e6e5",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "on-error": "#ffffff",
+                        "surface-container": "#e7eeff",
+                        "surface-container-high": "#dee8ff",
+                        "outline-variant": "#bdc9c5",
+                        "on-tertiary-container": "#ffe8e2",
+                        "surface-variant": "#d9e3f9",
+                        "tertiary-fixed": "#ffdbd0",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#005e53",
+                        "primary-fixed-dim": "#7ad7c6",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#852300",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#006b5e",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "on-primary-fixed": "#00201b",
+                        "surface": "#f9f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#6e7a76",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface": "#121c2c",
+                        "background": "#f9f9ff",
+                        "on-primary-fixed-variant": "#005047",
+                        "primary-container": "#00796b",
+                        "on-surface-variant": "#3e4946",
+                        "inverse-primary": "#7ad7c6",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#9a2a00",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-secondary-container": "#576867",
+                        "tertiary-container": "#bd4117",
+                        "secondary-container": "#d4e6e5",
+                        "surface-dim": "#d0daf0",
+                        "on-primary-container": "#a1feec",
+                        "secondary": "#516161",
+                        "inverse-surface": "#273141",
+                        "on-background": "#121c2c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max-width": "1200px",
+                        "stack-md": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-md": ["Hind Siliguri"],
+                        "display-lg-mobile": ["Hind Siliguri"],
+                        "headline-md": ["Hind Siliguri"],
+                        "headline-sm": ["Hind Siliguri"],
+                        "display-lg": ["Hind Siliguri"],
+                        "body-lg": ["Hind Siliguri"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-md": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-sm": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "52px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-50 transition-all duration-300">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="font-headline-sm text-headline-sm font-bold text-primary">সুস্থতা গাইড</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer active:scale-95 transition-transform" href="#">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer active:scale-95 transition-transform" href="#">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer active:scale-95 transition-transform" href="#">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer active:scale-95 transition-transform" href="#">মেডিকেল</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">search</span>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-primary-container transition-all">লগইন</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="fixed left-0 top-0 h-screen z-40 hidden md:flex flex-col py-stack-lg bg-surface-container-low shadow-md w-64 rounded-r-xl mt-20">
+<div class="px-6 mb-8">
+<h3 class="text-primary font-headline-sm text-headline-sm">ট্রেন্ডিং টুলস</h3>
+<p class="text-on-surface-variant text-label-sm font-label-sm">জনপ্রিয় ক্যালকুলেটর সমূহ</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">child_care</span>
+<span class="font-body-md text-body-md">গর্ভাবস্থা ক্যালকুলেটর</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-body-md text-body-md">ওষুধের মাত্রা</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<button class="text-primary font-label-md text-label-md hover:underline">সবগুলো দেখুন</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 p-margin-mobile md:p-margin-desktop min-h-screen">
+<div class="max-w-4xl mx-auto">
+<!-- Hero Section / Header -->
+<section class="mb-stack-lg animate-fade-in">
+<div class="bg-primary-container/10 p-8 rounded-xl border border-primary/20 relative overflow-hidden">
+<div class="relative z-10">
+<h1 class="font-headline-md text-headline-md text-primary mb-2">গর্ভাবস্থা ক্যালকুলেটর</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">আপনার গর্ভাবস্থার গুরুত্বপূর্ণ তারিখগুলো সহজেই নির্ণয় করুন। আপনার শেষ পিরিয়ডের তারিখ বা গর্ভধারণের তারিখ থেকে সম্ভাব্য প্রসবের সময় এবং বর্তমান সপ্তাহ জানতে পারবেন।</p>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">child_care</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout for Calculators -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Primary Input Section -->
+<div class="md:col-span-8 space-y-gutter">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary text-3xl">calendar_month</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">তারিখ নির্বাচন করুন</h2>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">হিসাবের পদ্ধতি</label>
+<div class="flex gap-4">
+<button class="flex-1 py-3 px-4 rounded-lg border-2 border-primary bg-primary/5 text-primary font-label-md text-label-md transition-all">শেষ পিরিয়ড (LMP)</button>
+<button class="flex-1 py-3 px-4 rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary/50 transition-all">গর্ভধারণের তারিখ</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">শেষ মাসিকের প্রথম দিন</label>
+<input class="w-full p-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" type="date"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">মাসিকের গড় চক্র (দিন)</label>
+<select class="w-full p-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+<option value="28">২৮ দিন (স্বাভাবিক)</option>
+<option value="21">২১ দিন</option>
+<option value="35">৩৫ দিন</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-sm text-headline-sm hover:bg-primary-container shadow-md transition-transform active:scale-[0.98]" onclick="calculate()">
+                                হিসাব করুন
+                            </button>
+</div>
+</div>
+<!-- Result Section (Dynamic UI) -->
+<div class="bg-white p-8 rounded-xl shadow-md border border-primary/10 overflow-hidden relative" id="results">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+<div class="p-4 bg-secondary-container/30 rounded-lg text-center">
+<p class="text-label-sm font-label-sm text-secondary mb-1">প্রসবের সম্ভাব্য তারিখ</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">১০ জুন, ২০২৫</h3>
+</div>
+<div class="p-4 bg-primary-container/10 rounded-lg text-center">
+<p class="text-label-sm font-label-sm text-primary mb-1">বর্তমান গর্ভাবস্থা</p>
+<h3 class="text-headline-sm font-headline-sm text-primary">১২ সপ্তাহ ৩ দিন</h3>
+</div>
+<div class="p-4 bg-tertiary-fixed/30 rounded-lg text-center">
+<p class="text-label-sm font-label-sm text-tertiary mb-1">বাকি আছে</p>
+<h3 class="text-headline-sm font-headline-sm text-tertiary-container">১৯৩ দিন</h3>
+</div>
+</div>
+<!-- Progress Visualizer -->
+<div class="mt-8">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mb-2">
+<span>১ম ট্রাইমেস্টার</span>
+<span>২য় ট্রাইমেস্টার</span>
+<span>৩য় ট্রাইমেস্টার</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-full overflow-hidden flex">
+<div class="h-full bg-primary w-1/3 border-r border-white/20"></div>
+<div class="h-full bg-primary/40 w-1/4 border-r border-white/20"></div>
+<div class="h-full bg-surface-container-highest flex-1"></div>
+</div>
+<p class="text-center mt-4 text-body-md font-body-md text-on-surface">আপনি বর্তমানে <span class="text-primary font-bold">প্রথম ট্রাইমেস্টারে</span> আছেন</p>
+</div>
+</div>
+</div>
+<!-- Right Sidebar / SEO Links & Info -->
+<div class="md:col-span-4 space-y-gutter">
+<!-- Featured Guide Card -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-outline-variant/30">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">গাইড ও পরামর্শ</h4>
+<div class="space-y-4">
+<a class="group block p-3 bg-white rounded-lg hover:shadow-md transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary">গর্ভাবস্থায় পুষ্টি</p>
+<p class="text-[10px] text-on-surface-variant">সুষম খাদ্যাভ্যাস ও টিপস</p>
+</div>
+</div>
+</a>
+<a class="group block p-3 bg-white rounded-lg hover:shadow-md transition-all" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface group-hover:text-primary">সপ্তাহভিত্তিক গাইড</p>
+<p class="text-[10px] text-on-surface-variant">শিশুর বেড়ে ওঠা জানুন</p>
+</div>
+</div>
+</a>
+</div>
+</div>
+<!-- Visual Callout -->
+<div class="rounded-xl overflow-hidden shadow-sm relative group h-48">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A serene and minimalist high-key photograph of a doctor holding a stethoscope against a soft white background, symbolizing professional medical care and reliability. The lighting is ethereal and bright, reflecting a calm light-mode aesthetic. The color palette consists of soft teals and sterile whites, evoking a sense of cleanliness and expert guidance in a modern healthcare setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNsvJ9_JvEG8sCHclhD7mvOi_bCzS814HiIw_caWhaG77ArWzvhVj6Fjl2guQuDJTz9gKfpUNnZTbYkIkgOTwozwJJnOZNP2NPdRjapFB51m5YwMSYKK4iKCSLPxsHTNfUfVeLLkW7v342KkThHQsad2FOFtguITz1BLGled_O3NYxD1x3lJMlRZWLnXy6-HHXDdL0taA_31r10m547ze5jYGQxYfjwqpxK2nagYe3rB6PyAE3xJ9P0buNUw2H2Ubv2MQBDffBaCY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-4">
+<p class="text-white font-label-md text-label-md">বিশেষজ্ঞের পরামর্শ নিন</p>
+<p class="text-white/80 text-[12px]">নিকটস্থ চিকিৎসকের সাথে যোগাযোগ করুন</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Info Section -->
+<section class="mt-stack-lg p-8 bg-surface-container-lowest rounded-xl border border-outline-variant/20">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-4">গর্ভাবস্থা ক্যালকুলেটর কেন গুরুত্বপূর্ণ?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-on-surface-variant font-body-md text-body-md">
+<p>গর্ভাবস্থার হিসাব রাখা মা এবং শিশুর সুস্বাস্থ্যের জন্য অত্যন্ত জরুরি। এই ক্যালকুলেটর আপনাকে কেবল আপনার প্রসবের তারিখই বলে দেবে না, বরং আপনার শিশুর বিকাশের কোন পর্যায়ে আপনি আছেন তাও জানতে সাহায্য করবে।</p>
+<p>প্রতিটি সপ্তাহ অনুযায়ী আপনার শরীরে কি পরিবর্তন আসছে এবং শিশুর প্রয়োজনীয় পুষ্টির চাহিদা কেমন হওয়া উচিত তা বোঝার জন্য এটি একটি প্রাথমিক নির্দেশিকা হিসেবে কাজ করে।</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter max-w-container-max-width mx-auto">
+<div class="text-center md:text-left">
+<div class="font-headline-sm text-headline-sm text-primary mb-2">সুস্থতা গাইড</div>
+<p class="font-label-md text-label-md text-on-surface-variant">© ২০২৪ সুস্থতা গাইড। সর্বস্বত্ব সংরক্ষিত।</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all underline underline-offset-4 font-label-md text-label-md" href="#">সাধারণ জিজ্ঞাসা</a>
+<a class="text-on-surface-variant hover:text-primary transition-all underline underline-offset-4 font-label-md text-label-md" href="#">ব্যাখ্যা ও নির্দেশিকা</a>
+<a class="text-on-surface-variant hover:text-primary transition-all underline underline-offset-4 font-label-md text-label-md" href="#">গোপনীয়তা নীতি</a>
+<a class="text-on-surface-variant hover:text-primary transition-all underline underline-offset-4 font-label-md text-label-md" href="#">যোগাযোগ</a>
+</div>
+</div>
+</footer>
+<script>
+        function calculate() {
+            // Simplified micro-interaction for demonstration
+            const results = document.getElementById('results');
+            results.classList.add('scale-[1.02]');
+            setTimeout(() => {
+                results.classList.remove('scale-[1.02]');
+                alert('হিসাব সম্পন্ন হয়েছে!');
+            }, 300);
+        }
+
+        // Active state management for side nav based on current feature
+        document.addEventListener('DOMContentLoaded', () => {
+            const sideNavItems = document.querySelectorAll('aside nav a');
+            // Assuming this is the pregnancy page
+            sideNavItems.forEach(item => {
+                if (item.innerText.includes('গর্ভাবস্থা')) {
+                    item.className = "bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 px-4 py-3 flex items-center gap-3";
+                }
+            });
+        });
+    </script>
+</body></html>

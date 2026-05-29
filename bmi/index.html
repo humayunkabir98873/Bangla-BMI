@@ -117,6 +117,17 @@
         }
         body { font-family: 'Hind Siliguri', sans-serif; }
     </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "বিএমআই ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "বাংলাদেশিদের জন্য এশিয়ান বিএমআই ক্যালকুলেটর। আপনার ওজন ও উচ্চতা অনুযায়ী বিএমআই ও স্বাস্থ্যঝুঁকি নির্ণয় করুন।",
+  "url": "https://banglabmi.com/bmi/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "BMI Calculator" }
+}
+</script>
 </head>
 <body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
 <!-- TopAppBar -->
@@ -132,6 +143,9 @@
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/calorie/">ক্যালরি</a>
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/water/">পানি</a>
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary-container transition-colors cursor-pointer" href="/blog/">ব্লগ</a>
 </nav>
 <div class="flex items-center gap-4"></div>
 </div>
@@ -143,14 +157,22 @@
 <p class="font-body-md text-body-md text-on-surface-variant opacity-70">জনপ্রিয় ক্যালকুলেটর সমূহ</p>
 </div>
 <div class="flex flex-col flex-grow">
-<div class="bg-primary-container text-on-primary-container rounded-lg mx-2 my-1 p-3 flex items-center gap-3 cursor-pointer">
+<a href="/pregnancy/" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200">
 <span class="material-symbols-outlined">child_care</span>
 <span class="font-body-md text-body-md">গর্ভাবস্থা ক্যালকুলেটর</span>
-</div>
-<div class="text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 p-3 flex items-center gap-3 cursor-pointer transition-colors">
+</a>
+<a href="/medicine/" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200">
 <span class="material-symbols-outlined">medical_services</span>
 <span class="font-body-md text-body-md">ওষুধের মাত্রা</span>
-</div>
+</a>
+<a href="/sleep/" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200">
+<span class="material-symbols-outlined">bedtime</span>
+<span class="font-body-md text-body-md">ঘুম ক্যালকুলেটর</span>
+</a>
+<a href="/heart-age/" class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg mx-2 my-1 duration-200">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-body-md text-body-md">হৃদয় বয়স</span>
+</a>
 </div>
 <div class="p-4 mt-auto border-t border-outline-variant mx-2">
 <button class="w-full text-primary font-bold hover:underline">সবগুলো দেখুন</button>
@@ -264,14 +286,25 @@
 </div>
 <div class="grid grid-cols-2 gap-stack-lg">
 <div class="flex flex-col gap-2">
-<h4 class="font-label-md text-label-md text-on-surface font-bold">লিংক সমূহ</h4>
-<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">সাধারণ জিজ্ঞাসা</a>
-<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">ব্যাখ্যা ও নির্দেশিকা</a>
+<h4 class="font-label-md text-label-md text-on-surface font-bold">টুলস</h4>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/sleep/">ঘুম ক্যালকুলেটর</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/blog/">ব্লগ</a>
 </div>
 <div class="flex flex-col gap-2">
 <h4 class="font-label-md text-label-md text-on-surface font-bold">আইনি</h4>
-<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">গোপনীয়তা নীতি</a>
-<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">যোগাযোগ</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
 </div>
 </div>
 </div>
@@ -281,6 +314,11 @@
 <span class="material-symbols-outlined cursor-pointer hover:text-primary">social_leaderboard</span>
 <span class="material-symbols-outlined cursor-pointer hover:text-primary">language</span>
 <span class="material-symbols-outlined cursor-pointer hover:text-primary">mail</span>
+</div>
+<div class="flex gap-4 mt-2 flex-wrap justify-center">
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md underline underline-offset-4" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md underline underline-offset-4" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="text-on-surface-variant hover:text-primary font-label-md text-label-md underline underline-offset-4" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
 </div>
 </div>
 </div>

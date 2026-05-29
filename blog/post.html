@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>পোস্ট — বাংলা বিএমআই ব্লগ | Bangla BMI</title>
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+.article-content h2 { font-size: 22px; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; color: #005e53; margin-top: 2rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid #d9e3f9; }
+.article-content h3 { font-size: 18px; font-weight: 600; font-family: 'Hind Siliguri', sans-serif; color: #121c2c; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.article-content p { font-size: 16px; line-height: 1.8; font-family: 'Hind Siliguri', sans-serif; color: #3e4946; margin-bottom: 1rem; }
+.article-content ul, .article-content ol { font-size: 16px; line-height: 1.8; font-family: 'Hind Siliguri', sans-serif; color: #3e4946; margin-bottom: 1rem; padding-left: 1.5rem; }
+.article-content li { margin-bottom: 0.25rem; }
+.article-content table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 15px; font-family: 'Hind Siliguri', sans-serif; }
+.article-content th { background: #e7eeff; color: #121c2c; font-weight: 600; padding: 0.5rem 0.75rem; border: 1px solid #bdc9c5; text-align: left; }
+.article-content td { padding: 0.5rem 0.75rem; border: 1px solid #bdc9c5; color: #3e4946; }
+.article-content tr:nth-child(even) td { background: #f0f3ff; }
+.article-content blockquote { border-left: 4px solid #00796b; padding: 0.75rem 1rem; margin: 1rem 0; background: #f0f3ff; border-radius: 0 0.5rem 0.5rem 0; color: #005e53; font-size: 16px; line-height: 1.7; font-family: 'Hind Siliguri', sans-serif; }
+.article-content blockquote p { margin-bottom: 0; color: #005e53; }
+.article-content code { background: #e7eeff; padding: 0.15rem 0.4rem; border-radius: 0.25rem; font-size: 14px; }
+.article-content a { color: #00796b; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.article-content a:hover { color: #005e53; }
+.article-content strong { color: #121c2c; }
+.article-content hr { border: none; border-top: 1px solid #d9e3f9; margin: 2rem 0; }
+.toc-item { color: #3e4946; font-size: 14px; padding: 0.25rem 0; display: block; text-decoration: none; border-bottom: 1px solid transparent; }
+.toc-item:hover { color: #00796b; }
+</style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-primary font-bold" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<nav id="breadcrumb" class="font-label-md text-label-md text-on-surface-variant/60 mb-4"></nav>
+
+<div class="flex flex-col lg:flex-row gap-gutter">
+<article class="flex-1 min-w-0">
+<div id="postMeta" class="mb-6"></div>
+<div id="toc" class="bg-surface-container-low rounded-xl p-stack-md mb-6 lg:hidden"></div>
+<div id="articleContent" class="article-content min-h-[40vh]"></div>
+<div id="relatedTools" class="mt-stack-lg pt-stack-lg border-t border-outline-variant/30"></div>
+<div class="mt-stack-lg text-center">
+<a href="/blog/" class="text-primary font-label-md text-label-md hover:underline inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+ব্লগে ফিরে যান
+</a>
+</div>
+</article>
+
+<aside class="lg:w-80 shrink-0">
+<div class="lg:sticky lg:top-24 space-y-stack-md">
+<div id="tocSidebar" class="bg-surface-container-low rounded-xl p-stack-md hidden lg:block"></div>
+<div id="recentPosts" class="bg-surface-container-low rounded-xl p-stack-md"></div>
+</div>
+</aside>
+</div>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const TOOL_LINKS = {
+  "বিএমআই": { url: "/bmi/", label: "বিএমআই ক্যালকুলেটর", icon: "monitor_weight" },
+  "পুষ্টি": { url: "/calorie/", label: "ক্যালরি ও বিএমআর ক্যালকুলেটর", icon: "restaurant" },
+  "সাধারণ স্বাস্থ্য": { url: "/water/", label: "পানি পান ক্যালকুলেটর", icon: "local_drink" }
+};
+
+const ICON_MAP = {
+  monitor_weight: "monitor_weight", restaurant: "restaurant",
+  local_drink: "local_drink", balance: "balance",
+  monitor_heart: "monitor_heart", favorite: "favorite"
+};
+
+function getSlug() {
+  return new URLSearchParams(window.location.search).get("slug");
+}
+
+function renderToc(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  const headings = tmp.querySelectorAll("h2");
+  if (headings.length < 2) return "";
+  let toc = '<h4 class="font-headline-sm text-headline-sm text-primary mb-3">এই পোস্টে</h4>';
+  headings.forEach((h, i) => {
+    const id = "section-" + i;
+    h.id = id;
+    toc += `<a href="#${id}" class="toc-item">${h.textContent}</a>`;
+  });
+  return toc;
+}
+
+function getRelatedTools(category) {
+  const tool = TOOL_LINKS[category];
+  if (!tool) return "";
+  return `
+    <h3 class="font-headline-sm text-headline-sm text-primary mb-4">প্রাসঙ্গিক টুল</h3>
+    <a href="${tool.url}" class="flex items-center gap-3 bg-surface-container-low rounded-xl p-stack-md border border-outline-variant/20 hover:border-primary/30 hover:shadow-sm transition-all group">
+      <div class="w-10 h-10 bg-primary-container/20 rounded-full flex items-center justify-center group-hover:bg-primary-container/30 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-primary">${tool.icon}</span>
+      </div>
+      <div>
+        <p class="font-label-md text-label-md text-primary font-bold">${tool.label}</p>
+        <p class="text-xs text-on-surface-variant/60">আপনার স্বাস্থ্য সম্পর্কে জানুন</p>
+      </div>
+    </a>`;
+}
+
+function renderRecentPosts(allPosts, currentSlug) {
+  const recent = allPosts.filter(p => p.slug !== currentSlug).slice(0, 3);
+  if (!recent.length) return "";
+  let html = '<h4 class="font-headline-sm text-headline-sm text-primary mb-3">সাম্প্রতিক পোস্ট</h4>';
+  recent.forEach(p => {
+    const icon = ICON_MAP[p.icon] || "article";
+    html += `<a href="/blog/post.html?slug=${p.slug}" class="flex items-start gap-3 py-2 border-b border-outline-variant/10 last:border-0 group">
+      <span class="material-symbols-outlined text-primary text-sm mt-0.5">${icon}</span>
+      <div>
+        <p class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">${p.title}</p>
+        <p class="text-xs text-on-surface-variant/60 mt-0.5">${p.date} · ${p.readTime}</p>
+      </div>
+    </a>`;
+  });
+  return html;
+}
+
+const slug = getSlug();
+if (!slug) {
+  document.getElementById("articleContent").innerHTML = '<p class="text-center text-on-surface-variant py-16">কোনো পোস্ট নির্বাচন করা হয়নি। <a href="/blog/" class="text-primary underline">ব্লগে ফিরে যান</a></p>';
+} else {
+  Promise.all([
+    fetch("posts/" + slug + ".md").then(r => { if (!r.ok) throw new Error("Not found"); return r.text(); }),
+    fetch("posts/posts.json").then(r => r.json())
+  ]).then(([md, posts]) => {
+    const post = posts.find(p => p.slug === slug);
+    if (!post) throw new Error("Post not found in manifest");
+
+    const icon = ICON_MAP[post.icon] || "article";
+
+    document.title = post.title + " | বাংলা বিএমআই ব্লগ";
+
+    const metaDesc = document.querySelector("meta[name='description']") || document.createElement("meta");
+    metaDesc.name = "description";
+    metaDesc.content = post.excerpt;
+    if (!metaDesc.parentNode) document.head.appendChild(metaDesc);
+
+    const oldLd = document.querySelector("script[data-ld='article']");
+    if (oldLd) oldLd.remove();
+    const ldScript = document.createElement("script");
+    ldScript.type = "application/ld+json";
+    ldScript.dataset.ld = "article";
+    ldScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      dateModified: post.date,
+      author: { "@type": "Organization", name: "বাংলা বিএমআই" },
+      publisher: { "@type": "Organization", name: "বাংলা বিএমআই" },
+      url: "https://banglabmi.com/blog/post.html?slug=" + slug,
+      mainEntityOfPage: { "@type": "WebPage", "@id": "https://banglabmi.com/blog/post.html?slug=" + slug },
+      inLanguage: "bn-BD"
+    });
+    document.head.appendChild(ldScript);
+
+    document.getElementById("breadcrumb").innerHTML = `
+      <a href="/blog/" class="hover:text-primary">ব্লগ</a>
+      <span class="mx-1">›</span>
+      <span>${post.category}</span>
+    `;
+
+    const html = marked.parse(md);
+
+    document.getElementById("postMeta").innerHTML = `
+      <div class="w-14 h-14 bg-primary-container/20 rounded-full flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-primary text-2xl">${icon}</span>
+      </div>
+      <h1 class="font-headline-md text-headline-md text-on-surface mb-3">${post.title}</h1>
+      <div class="flex flex-wrap items-center gap-3 text-sm text-on-surface-variant/60 font-label-md text-label-md">
+        <span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-medium">${post.category}</span>
+        <span>${post.date}</span>
+        <span>·</span>
+        <span>${post.readTime} পড়া</span>
+      </div>
+    `;
+
+    const articleDiv = document.getElementById("articleContent");
+    articleDiv.innerHTML = html;
+
+    const tocHtml = renderToc(html);
+    if (tocHtml) {
+      document.getElementById("toc").innerHTML = tocHtml;
+      document.getElementById("tocSidebar").innerHTML = tocHtml;
+    }
+
+    const related = getRelatedTools(post.category);
+    document.getElementById("relatedTools").innerHTML = related || "";
+
+    if (posts.length) {
+      document.getElementById("recentPosts").innerHTML = renderRecentPosts(posts, slug);
+    }
+  }).catch(() => {
+    document.getElementById("articleContent").innerHTML = '<p class="text-center text-on-surface-variant py-16">পোস্টটি খুঁজে পাওয়া যায়নি। <a href="/blog/" class="text-primary underline">ব্লগে ফিরে যান</a></p>';
+  });
+}
+</script>
+</body>
+</html>

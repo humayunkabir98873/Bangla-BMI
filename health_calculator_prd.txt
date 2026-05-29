@@ -1,0 +1,43 @@
+# Product Requirements Document: Health Calculator Platform (Bangladesh)
+
+## Overview
+A comprehensive health utility platform specifically tailored for the Bangladeshi audience, featuring localized standards (e.g., Asian BMI categories) and content in Bengali.
+
+## Phase 1: Core Calculators
+### 1. Bangladesh BMI Calculator
+- **Inputs:** Weight (kg), Height (cm)
+- **Outputs:** BMI Score, Category (Asian Standard), Health Risk, Recommended Range, Bangla Explanation.
+- **Standards:** 
+    - < 18.5: Underweight
+    - 18.5–22.9: Healthy
+    - 23–27.4: Increased Risk
+    - ≥ 27.5: Obese
+
+### 2. Daily Water Intake Calculator
+- **Inputs:** Weight, Activity Level, Weather.
+- **Outputs:** Recommended Liters, Number of Glasses.
+
+### 3. Calorie Needs Calculator (TDEE)
+- **Inputs:** Age, Gender, Height, Weight, Activity Level.
+- **Outputs:** Maintenance, Weight Loss, and Weight Gain calories.
+
+### 4. Ideal Weight Calculator
+- **Inputs:** Height, Gender.
+- **Outputs:** Healthy Range, Current Status.
+
+### 5. BMR Calculator
+- **Inputs:** Age, Gender, Height, Weight.
+- **Outputs:** Basal Metabolic Rate.
+
+## Phase 2: Medical & Specialized Tools
+- **Medicine Dose Calculator:** Weight-based (e.g., Paracetamol).
+- **Pregnancy Calculator:** Due Date, Week, Conception Date.
+- **Diabetes Risk Checker:** Based on lifestyle and family history.
+- **Blood Pressure Checker:** Categorization (Systolic/Diastolic).
+
+## Phase 3: Content & SEO Strategy
+- Each tool links to: Tool Page, FAQ, Detailed Explanation, Comparison/Chart.
+- Focus on localized keywords for SEO traffic expansion.
+
+## Disclaimer
+"এই তথ্যগুলো শুধুমাত্র সাধারণ শিক্ষার উদ্দেশ্যে। এটি কোনো চিকিৎসা পরামর্শ নয়।" (Educational only. Not medical advice.)

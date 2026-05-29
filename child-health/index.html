@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>শিশু স্বাস্থ্য ক্যালকুলেটর — বাংলা বিএমআই | Bangla BMI Child Health Calculator</title>
+<meta name="description" content="বাংলা বিএমআই-এর শিশু স্বাস্থ্য ক্যালকুলেটর — ২-১৮ বছর বয়সী শিশুদের বিএমআই হিসাব, বৃদ্ধি মূল্যায়ন ও স্বাস্থ্যকর ওজন সীমা নির্ণয় করুন।">
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0faf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "শিশু স্বাস্থ্য ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "২-১৮ বছর বয়সী শিশুদের বিএমআই ও স্বাস্থ্যকর ওজন সীমা নির্ণয়ের ক্যালকুলেটর। ডব্লিউএইচও স্ট্যান্ডার্ড অনুযায়ী শিশুর শারীরিক বৃদ্ধি মূল্যায়ন করুন।",
+  "url": "https://banglabmi.com/child-health/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Child Health Calculator" }
+}
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-16 md:py-20 px-margin-mobile">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-4">শিশু স্বাস্থ্য ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90 max-w-2xl mx-auto">Child Health Calculator — ২-১৮ বছর বয়সী শিশুদের বিএমআই ও স্বাস্থ্যকর ওজন সীমা নির্ণয়</p>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">child_care</span>
+<h2 class="font-headline-sm text-headline-sm font-bold">শিশুর বিএমআই</h2>
+</div>
+<form id="bmiForm" class="space-y-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">বয়স (২-১৮ বছর)</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="age" min="2" max="18" placeholder="যেমন: ১০" required="" step="0.5" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">লিঙ্গ</label>
+<div class="flex gap-3">
+<label class="flex-1 flex items-center justify-center gap-2 h-12 border border-outline-variant rounded-lg cursor-pointer transition-all has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="sr-only" name="gender" type="radio" value="boy"/>
+<span class="material-symbols-outlined">male</span>
+<span class="font-body-md text-body-md">ছেলে</span>
+</label>
+<label class="flex-1 flex items-center justify-center gap-2 h-12 border border-outline-variant rounded-lg cursor-pointer transition-all has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="sr-only" name="gender" type="radio" value="girl"/>
+<span class="material-symbols-outlined">female</span>
+<span class="font-body-md text-body-md">মেয়ে</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">ওজন (কেজি)</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="weight" placeholder="যেমন: ৩০" required="" step="0.1" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">উচ্চতা (সেমি)</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="height" placeholder="যেমন: ১৪০" required="" step="0.1" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+<button class="w-full h-12 bg-primary text-white rounded-lg font-headline-sm text-headline-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition-all" type="submit">ফলাফল দেখুন</button>
+</form>
+
+<div class="hidden mt-6 space-y-4" id="bmiResult">
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container rounded-lg p-4 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">বিএমআই</p>
+<p class="font-display-lg text-display-lg text-primary" id="bmiValue">--</p>
+</div>
+<div class="bg-surface-container rounded-lg p-4 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">শ্রেণী</p>
+<p class="font-headline-sm text-headline-sm font-bold" id="bmiCategory">--</p>
+</div>
+</div>
+<div class="bg-primary/5 rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">পরিস্থিতি</p>
+<p class="font-body-md text-body-md text-on-surface" id="bmiAdvice">--</p>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<div class="flex items-center gap-2 mb-6 text-primary">
+<span class="material-symbols-outlined">monitor_weight</span>
+<h2 class="font-headline-sm text-headline-sm font-bold">স্বাস্থ্যকর ওজন সীমা</h2>
+</div>
+<form id="rangeForm" class="space-y-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">বয়স (২-১৮ বছর)</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="rangeAge" min="2" max="18" placeholder="যেমন: ১০" required="" step="0.5" type="number"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">লিঙ্গ</label>
+<div class="flex gap-3">
+<label class="flex-1 flex items-center justify-center gap-2 h-12 border border-outline-variant rounded-lg cursor-pointer transition-all has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="sr-only" name="rangeGender" type="radio" value="boy"/>
+<span class="material-symbols-outlined">male</span>
+<span class="font-body-md text-body-md">ছেলে</span>
+</label>
+<label class="flex-1 flex items-center justify-center gap-2 h-12 border border-outline-variant rounded-lg cursor-pointer transition-all has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="sr-only" name="rangeGender" type="radio" value="girl"/>
+<span class="material-symbols-outlined">female</span>
+<span class="font-body-md text-body-md">মেয়ে</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">উচ্চতা (সেমি)</label>
+<div class="relative">
+<input class="w-full h-12 bg-white border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary rounded-lg px-4 text-lg transition-all" id="rangeHeight" placeholder="যেমন: ১৪০" required="" step="0.1" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+<button class="w-full h-12 bg-primary text-white rounded-lg font-headline-sm text-headline-sm font-bold shadow-md hover:brightness-110 active:scale-[0.98] transition-all" type="submit">সীমা দেখুন</button>
+</form>
+
+<div class="hidden mt-6 space-y-4" id="rangeResult">
+<div class="bg-surface-container rounded-lg p-4 text-center">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">স্বাস্থ্যকর ওজন সীমা</p>
+<p class="font-headline-md text-headline-md text-primary font-bold" id="rangeDisplay">--</p>
+</div>
+<div class="bg-primary/5 rounded-lg p-4">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">ব্যাখ্যা</p>
+<p class="font-body-md text-body-md text-on-surface" id="rangeAdvice">--</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="mt-stack-lg grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="p-stack-lg bg-surface-container-highest rounded-xl border border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span>
+শিশুর বিএমআই কেন আলাদা?
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+শিশুদের ক্ষেত্রে বিএমআই মূল্যায়ন প্রাপ্তবয়স্কদের মতো স্থির সীমা ব্যবহার করে করা হয় না। বয়স ও লিঙ্গভেদে শিশুর শরীরের গঠন পরিবর্তিত হয় বলে ডব্লিউএইচও বয়স-উপযোগী পার্সেন্টাইল চার্ট ব্যবহারের পরামর্শ দেয়। এই ক্যালকুলেটরটি ডব্লিউএইচও গ্রোথ রেফারেন্স ২০০৭-এর ভিত্তিতে ২-১৮ বছর বয়সী শিশুদের বিএমআই মূল্যায়ন করে।
+</p>
+</div>
+<div class="p-stack-lg bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden relative">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-primary">child_care</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">শ্রেণীবিভাগ (বয়স অনুযায়ী)</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface">
+<li class="flex justify-between border-b border-surface-container py-1"><span>৫ম পার্সেন্টাইলের নিচে</span> <span class="font-bold text-error">কম ওজন</span></li>
+<li class="flex justify-between border-b border-surface-container py-1"><span>৫ম - ৮৫তম পার্সেন্টাইল</span> <span class="font-bold text-primary">স্বাভাবিক</span></li>
+<li class="flex justify-between border-b border-surface-container py-1"><span>৮৫তম - ৯৫তম পার্সেন্টাইল</span> <span class="font-bold text-tertiary">বেশি ওজন</span></li>
+<li class="flex justify-between py-1"><span>৯৫তম পার্সেন্টাইলের উপরে</span> <span class="font-bold text-error">স্থূল</span></li>
+</ul>
+</div>
+</div>
+
+<div class="mt-stack-lg p-stack-lg bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">warning</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface">সতর্কীকরণ:</strong> এই ক্যালকুলেটরটি শুধুমাত্র তথ্যগত উদ্দেশ্যে তৈরি। ডব্লিউএইচও গ্রোথ রেফারেন্সের ভিত্তিতে আনুমানিক ফলাফল দেয়। এটি কোনো চিকিৎসকের পরামর্শের বিকল্প নয়। আপনার সন্তানের স্বাস্থ্য সম্পর্কে নির্দিষ্ট মতামতের জন্য একজন শিশু বিশেষজ্ঞের সঙ্গে পরামর্শ করুন।
+</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+const WHO_BOYS = {
+  2:  { L: -0.3593, M: 16.08, S: 0.08356 },
+  3:  { L: -0.3836, M: 15.48, S: 0.08817 },
+  4:  { L: -0.4236, M: 15.28, S: 0.09152 },
+  5:  { L: -0.8656, M: 15.29, S: 0.0899 },
+  6:  { L: -0.8829, M: 15.35, S: 0.0977 },
+  7:  { L: -0.8931, M: 15.62, S: 0.1062 },
+  8:  { L: -0.9141, M: 15.96, S: 0.1137 },
+  9:  { L: -0.9318, M: 16.38, S: 0.1202 },
+  10: { L: -0.9466, M: 16.87, S: 0.1262 },
+  11: { L: -0.9579, M: 17.42, S: 0.1319 },
+  12: { L: -0.9657, M: 18.01, S: 0.1373 },
+  13: { L: -0.9701, M: 18.63, S: 0.1423 },
+  14: { L: -0.972,  M: 19.26, S: 0.1467 },
+  15: { L: -0.9726, M: 19.89, S: 0.1502 },
+  16: { L: -0.9726, M: 20.51, S: 0.1528 },
+  17: { L: -0.9726, M: 21.10, S: 0.1545 },
+  18: { L: -0.9726, M: 21.65, S: 0.1554 }
+};
+
+const WHO_GIRLS = {
+  2:  { L: -0.4667, M: 15.87, S: 0.08923 },
+  3:  { L: -0.4709, M: 15.40, S: 0.09298 },
+  4:  { L: -0.4899, M: 15.37, S: 0.09594 },
+  5:  { L: -0.7898, M: 15.12, S: 0.0958 },
+  6:  { L: -0.8046, M: 15.34, S: 0.1006 },
+  7:  { L: -0.8189, M: 15.74, S: 0.1061 },
+  8:  { L: -0.8333, M: 16.29, S: 0.1118 },
+  9:  { L: -0.8488, M: 16.94, S: 0.1173 },
+  10: { L: -0.8660, M: 17.63, S: 0.1227 },
+  11: { L: -0.8853, M: 18.34, S: 0.1280 },
+  12: { L: -0.9061, M: 19.07, S: 0.1331 },
+  13: { L: -0.9274, M: 19.80, S: 0.1375 },
+  14: { L: -0.9481, M: 20.49, S: 0.1411 },
+  15: { L: -0.9667, M: 21.15, S: 0.1440 },
+  16: { L: -0.9816, M: 21.77, S: 0.1463 },
+  17: { L: -0.9919, M: 22.35, S: 0.1482 },
+  18: { L: -0.9977, M: 22.87, S: 0.1499 }
+};
+
+function getLMS(age, gender) {
+  const ref = gender === "boy" ? WHO_BOYS : WHO_GIRLS;
+  const floor = Math.floor(age);
+  const ceil = Math.ceil(age);
+  if (floor === ceil || !ref[ceil]) return ref[floor];
+  const t = age - floor;
+  const a = ref[floor], b = ref[ceil];
+  return {
+    L: a.L + (b.L - a.L) * t,
+    M: a.M + (b.M - a.M) * t,
+    S: a.S + (b.S - a.S) * t
+  };
+}
+
+function calcZScore(bmi, L, M, S) {
+  if (Math.abs(L) < 1e-10) return Math.log(bmi / M) / S;
+  return (Math.pow(bmi / M, L) - 1) / (L * S);
+}
+
+function zToPercentile(z) {
+  const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+  const a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+  const sign = z < 0 ? -1 : 1;
+  z = Math.abs(z) / Math.sqrt(2);
+  const t = 1 / (1 + p * z);
+  const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-z * z);
+  return 0.5 * (1 + sign * erf);
+}
+
+function categorize(percentile) {
+  if (percentile < 5)  return { label: "কম ওজন", color: "text-error", icon: "mood_bad" };
+  if (percentile < 85) return { label: "স্বাভাবিক", color: "text-primary", icon: "mood" };
+  if (percentile < 95) return { label: "বেশি ওজন", color: "text-tertiary", icon: "sentiment_neutral" };
+  return { label: "স্থূল", color: "text-error", icon: "sentiment_very_dissatisfied" };
+}
+
+function getAdvice(cat) {
+  const map = {
+    "কম ওজন": "আপনার সন্তানের ওজন বয়স ও উচ্চতার তুলনায় কম। পুষ্টিবিদ বা শিশু বিশেষজ্ঞের পরামর্শ নেওয়া উত্তম। সুষম খাদ্য ও পর্যাপ্ত ক্যালরি নিশ্চিত করুন।",
+    "স্বাভাবিক": "আপনার সন্তানের ওজন ও উচ্চতা স্বাভাবিক অনুপাতে রয়েছে। বর্তমান খাদ্যাভ্যাস ও শারীরিক কার্যক্রম বজায় রাখুন এবং নিয়মিত বৃদ্ধি পর্যবেক্ষণ করুন।",
+    "বেশি ওজন": "আপনার সন্তানের ওজন বয়স ও উচ্চতার তুলনায় বেশি। খাদ্যাভ্যাস ও শারীরিক কার্যক্রম মূল্যায়ন করা জরুরি। শিশু বিশেষজ্ঞের পরামর্শ নিন।",
+    "স্থূল": "আপনার সন্তানের ওজন বয়স ও উচ্চতার তুলনায় অনেক বেশি। দীর্ঘমেয়াদী স্বাস্থ্যঝুঁকি এড়াতে দ্রুত শিশু বিশেষজ্ঞ ও পুষ্টিবিদের পরামর্শ নেওয়া প্রয়োজন।"
+  };
+  return map[cat] || "";
+}
+
+function getRangeAdvice() {
+  return "এটি ডব্লিউএইচও গ্রোথ রেফারেন্স ২০০৭-এর ভিত্তিতে ৫ম থেকে ৮৫তম পার্সেন্টাইলের মধ্যে স্বাস্থ্যকর ওজন সীমা দেখায়। আপনার সন্তানের ওজন এই সীমার মধ্যে থাকলে তা স্বাভাবিক হিসেবে বিবেচিত হয়। এই সীমা অস্থায়ী এবং বয়স, উচ্চতা ও শারীরিক গঠনের ওপর নির্ভর করে। সঠিক মূল্যায়নের জন্য শিশু বিশেষজ্ঞের পরামর্শ নিন।";
+}
+
+function calcInverseBMI(L, M, S, z) {
+  if (Math.abs(L) < 1e-10) return M * Math.exp(S * z);
+  return M * Math.pow(1 + L * S * z, 1 / L);
+}
+
+document.getElementById("bmiForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const age = parseFloat(document.getElementById("age").value);
+  const gender = document.querySelector('input[name="gender"]:checked');
+  const weight = parseFloat(document.getElementById("weight").value);
+  const height = parseFloat(document.getElementById("height").value);
+  if (!gender) { alert("দয়া করে লিঙ্গ নির্বাচন করুন"); return; }
+  if (age < 2 || age > 18) { alert("বয়স ২ থেকে ১৮ বছরের মধ্যে হতে হবে"); return; }
+  if (!weight || weight <= 0) { alert("সঠিক ওজন দিন"); return; }
+  if (!height || height <= 0) { alert("সঠিক উচ্চতা দিন"); return; }
+  const hM = height / 100;
+  const bmi = weight / (hM * hM);
+  const ref = getLMS(age, gender.value);
+  const z = calcZScore(bmi, ref.L, ref.M, ref.S);
+  const percentile = zToPercentile(z) * 100;
+  const cat = categorize(percentile);
+  document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+  document.getElementById("bmiCategory").textContent = cat.label;
+  document.getElementById("bmiCategory").className = "font-headline-sm text-headline-sm font-bold " + cat.color;
+  document.getElementById("bmiAdvice").textContent = getAdvice(cat.label);
+  document.getElementById("bmiResult").classList.remove("hidden");
+});
+
+document.getElementById("rangeForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const age = parseFloat(document.getElementById("rangeAge").value);
+  const gender = document.querySelector('input[name="rangeGender"]:checked');
+  const height = parseFloat(document.getElementById("rangeHeight").value);
+  if (!gender) { alert("দয়া করে লিঙ্গ নির্বাচন করুন"); return; }
+  if (age < 2 || age > 18) { alert("বয়স ২ থেকে ১৮ বছরের মধ্যে হতে হবে"); return; }
+  if (!height || height <= 0) { alert("সঠিক উচ্চতা দিন"); return; }
+  const ref = getLMS(age, gender.value);
+  const hM = height / 100;
+  const bmiLow = calcInverseBMI(ref.L, ref.M, ref.S, -1.645);
+  const bmiHigh = calcInverseBMI(ref.L, ref.M, ref.S, 1.036);
+  const lowWeight = bmiLow * hM * hM;
+  const highWeight = bmiHigh * hM * hM;
+  document.getElementById("rangeDisplay").innerHTML = `${lowWeight.toFixed(1)} – ${highWeight.toFixed(1)} <span class="font-body-md text-body-md text-on-surface-variant font-normal">কেজি</span>`;
+  document.getElementById("rangeAdvice").textContent = getRangeAdvice();
+  document.getElementById("rangeResult").classList.remove("hidden");
+});
+</script>
+</body>
+</html>

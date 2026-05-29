@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ওষুধের মাত্রা ক্যালকুলেটর — বাংলা বিএমআই | Medicine Dosage Calculator</title>
+<meta name="description" content="বাংলাদেশি শিশু ও বয়স্কদের জন্য ওষুধের মাত্রা ক্যালকুলেটর। প্যারাসিটামল, আইবুপ্রোফেন, অ্যামোক্সিসিলিন ও অ্যান্টিহিস্টামিনের সঠিক ডোজ নির্ণয় করুন ওজন অনুযায়ী।">
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ওষুধের মাত্রা ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "বাংলাদেশি শিশু ও বয়স্কদের জন্য ওষুধের মাত্রা ক্যালকুলেটর। প্যারাসিটামল, আইবুপ্রোফেন, অ্যামোক্সিসিলিন ও অ্যান্টিহিস্টামিনের সঠিক ডোজ নির্ণয় করুন ওজন অনুযায়ী।",
+  "url": "https://banglabmi.com/medicine/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Medicine Dosage Calculator" }
+}
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-16 md:py-20 px-margin-mobile">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">ওষুধের মাত্রা ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">Medicine Dosage Calculator</p>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="max-w-2xl mx-auto space-y-stack-lg">
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">medication</span>
+ওষুধ ও রোগীর তথ্য
+</h2>
+
+<div class="space-y-stack-md">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">ওষুধ নির্বাচন করুন</label>
+<select id="medicineSelect" class="w-full border border-outline-variant rounded-lg p-3 font-body-md text-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="">ওষুধ নির্বাচন করুন</option>
+<option value="paracetamol">প্যারাসিটামল (Paracetamol)</option>
+<option value="ibuprofen">আইবুপ্রোফেন (Ibuprofen)</option>
+<option value="amoxicillin">অ্যামোক্সিসিলিন (Amoxicillin)</option>
+<option value="cetirizine">অ্যান্টিহিস্টামিন (Cetirizine)</option>
+</select>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">ওজন (কেজি)</label>
+<input id="weightInput" type="number" min="1" max="200" step="0.1" placeholder="যেমন: ২০" class="w-full border border-outline-variant rounded-lg p-3 font-body-md text-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">বয়স (বছর)</label>
+<input id="ageInput" type="number" min="0" max="120" step="1" placeholder="যেমন: ৫" class="w-full border border-outline-variant rounded-lg p-3 font-body-md text-body-md bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+</div>
+
+<button id="calculateBtn" class="w-full bg-primary text-white font-headline-sm text-headline-sm py-3 px-6 rounded-xl hover:brightness-110 transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calculate</span>
+মাত্রা গণনা করুন
+</button>
+</div>
+</div>
+
+<div id="resultSection" class="hidden space-y-stack-md">
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">prescriptions</span>
+গণনাকৃত মাত্রা
+</h3>
+<div id="resultContent" class="space-y-3"></div>
+</div>
+
+<div id="liquidInfo" class="hidden bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">science</span>
+তরল সাসপেনশনের মাত্রা
+</h3>
+<div id="liquidContent" class="space-y-3"></div>
+</div>
+
+<div class="bg-error-container/70 rounded-xl p-stack-lg border border-error/20 shadow-sm">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error shrink-0 mt-0.5">warning</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-error mb-1">সতর্কতা</h4>
+<p class="font-body-md text-body-md text-on-error-container">এটি শুধুমাত্র সাধারণ তথ্যের জন্য। কোনো অবস্থাতেই চিকিৎসকের পরামর্শ ছাড়া ওষুধ সেবন করবেন না। সঠিক মাত্রার জন্য একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="infoCards" class="space-y-stack-md">
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span>
+কিভাবে ব্যবহার করবেন
+</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-sm shrink-0 mt-1">check_circle</span>
+প্রথমে উপরের তালিকা থেকে একটি ওষুধ নির্বাচন করুন।
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-sm shrink-0 mt-1">check_circle</span>
+রোগীর ওজন ও বয়স কেজি এবং বছর ইউনিটে লিখুন।
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-sm shrink-0 mt-1">check_circle</span>
+"মাত্রা গণনা করুন" বাটনে ক্লিক করে সঠিক ডোজ দেখুন।
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-sm shrink-0 mt-1">check_circle</span>
+প্রাপ্ত ফলাফল শুধুমাত্র ধারণাগত। চিকিৎসকের পরামর্শ নেওয়া আবশ্যক।
+</li>
+</ul>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg border border-outline-variant/20 shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">healing</span>
+মাত্রা সম্পর্কে সাধারণ তথ্য
+</h3>
+<div class="font-body-md text-body-md text-on-surface-variant space-y-2">
+<p>ওষুধের মাত্রা সাধারণত রোগীর শরীরের ওজনের উপর নির্ভর করে নির্ধারণ করা হয়। নিচের সারণীতে উল্লেখিত ডোজগুলো সাধারণ নির্দেশিকা মাত্র:</p>
+<div class="overflow-x-auto mt-3">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest">
+<th class="p-2 font-label-md text-label-md border-b border-outline-variant">ওষুধ</th>
+<th class="p-2 font-label-md text-label-md border-b border-outline-variant">মাত্রা/কেজি</th>
+<th class="p-2 font-label-md text-label-md border-b border-outline-variant">প্রয়োগের সময়</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="border-b border-outline-variant/30">
+<td class="p-2">প্যারাসিটামল</td>
+<td class="p-2">১৫ মিগ্রা/কেজি/ডোজ</td>
+<td class="p-2">প্রতি ৪-৬ ঘণ্টা (সর্বোচ্চ ৪ বার/দিন)</td>
+</tr>
+<tr class="border-b border-outline-variant/30">
+<td class="p-2">আইবুপ্রোফেন</td>
+<td class="p-2">১০ মিগ্রা/কেজি/ডোজ</td>
+<td class="p-2">প্রতি ৬-৮ ঘণ্টা (সর্বোচ্চ ৩ বার/দিন)</td>
+</tr>
+<tr class="border-b border-outline-variant/30">
+<td class="p-2">অ্যামোক্সিসিলিন</td>
+<td class="p-2">২০-৪০ মিগ্রা/কেজি/দিন</td>
+<td class="p-2">প্রতি ১২ ঘণ্টা (২ বার/দিন)</td>
+</tr>
+<tr>
+<td class="p-2">সেটিরিজিন</td>
+<td class="p-2">০.২৫ মিগ্রা/কেজি/ডোজ</td>
+<td class="p-2">দিনে ১ বার</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+const MEDICINES = {
+  paracetamol: {
+    name: "প্যারাসিটামল",
+    dosePerKg: 15,
+    unit: "mg/kg/dose",
+    minInterval: 4,
+    maxPerDay: 4,
+    frequency: "প্রতি ৪-৬ ঘণ্টা",
+    maxSingleDose: 1000,
+    maxDailyDoseLimit: 4000,
+    hasLiquid: true
+  },
+  ibuprofen: {
+    name: "আইবুপ্রোফেন",
+    dosePerKg: 10,
+    unit: "mg/kg/dose",
+    minInterval: 6,
+    maxPerDay: 3,
+    frequency: "প্রতি ৬-৮ ঘণ্টা",
+    maxSingleDose: 600,
+    maxDailyDoseLimit: 2400,
+    hasLiquid: true
+  },
+  amoxicillin: {
+    name: "অ্যামোক্সিসিলিন",
+    dosePerKgLow: 20,
+    dosePerKgHigh: 40,
+    unit: "mg/kg/day",
+    dividedDoses: 2,
+    frequency: "প্রতি ১২ ঘণ্টা (২ বার/দিন)",
+    maxDailyDoseLimit: 3000,
+    hasLiquid: true
+  },
+  cetirizine: {
+    name: "সেটিরিজিন",
+    dosePerKg: 0.25,
+    unit: "mg/kg/dose",
+    minInterval: 24,
+    maxPerDay: 1,
+    frequency: "দিনে ১ বার",
+    maxSingleDose: 10,
+    maxDailyDoseLimit: 10,
+    hasLiquid: true
+  }
+};
+
+const LIQUID_STRENGTHS = [
+  { label: "১২৫ মিগ্রা/৫ মিলি (শিশু)", mgPer5ml: 125 },
+  { label: "২৫০ মিগ্রা/৫ মিলি (বাচ্চা)", mgPer5ml: 250 }
+];
+
+function formatNum(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function roundDose(mg) {
+  const rounded = Math.round(mg);
+  return rounded < 1 ? Math.round(mg * 100) / 100 : rounded;
+}
+
+function calculate() {
+  const medicineVal = document.getElementById("medicineSelect").value;
+  const weight = parseFloat(document.getElementById("weightInput").value);
+  const age = parseFloat(document.getElementById("ageInput").value);
+
+  const resultSection = document.getElementById("resultSection");
+  const resultContent = document.getElementById("resultContent");
+  const liquidInfo = document.getElementById("liquidInfo");
+  const liquidContent = document.getElementById("liquidContent");
+
+  resultSection.classList.add("hidden");
+  liquidInfo.classList.add("hidden");
+
+  if (!medicineVal) {
+    resultSection.classList.remove("hidden");
+    resultContent.innerHTML = `<div class="flex items-center gap-3 p-4 bg-surface-container rounded-lg">
+      <span class="material-symbols-outlined text-outline">info</span>
+      <p class="font-body-md text-body-md text-on-surface-variant">দয়া করে একটি ওষুধ নির্বাচন করুন।</p>
+    </div>`;
+    return;
+  }
+
+  if (!weight || weight <= 0) {
+    resultSection.classList.remove("hidden");
+    resultContent.innerHTML = `<div class="flex items-center gap-3 p-4 bg-surface-container rounded-lg">
+      <span class="material-symbols-outlined text-error">error</span>
+      <p class="font-body-md text-body-md text-on-surface-variant">দয়া করে সঠিক ওজন লিখুন।</p>
+    </div>`;
+    return;
+  }
+
+  const med = MEDICINES[medicineVal];
+  let html = "";
+
+  if (medicineVal === "amoxicillin") {
+    const dailyLow = med.dosePerKgLow * weight;
+    const dailyHigh = med.dosePerKgHigh * weight;
+    const perDoseLow = dailyLow / med.dividedDoses;
+    const perDoseHigh = dailyHigh / med.dividedDoses;
+    const dailyLowCapped = Math.min(dailyLow, med.maxDailyDoseLimit);
+    const dailyHighCapped = Math.min(dailyHigh, med.maxDailyDoseLimit);
+    const perDoseLowCapped = dailyLowCapped / med.dividedDoses;
+    const perDoseHighCapped = dailyHighCapped / med.dividedDoses;
+
+    html += `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-surface-container rounded-lg p-4">
+          <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রতি ডোজ (নিম্ন)</p>
+          <p class="font-headline-sm text-headline-sm text-primary font-bold">${roundDose(perDoseLowCapped)} মিগ্রা</p>
+          <p class="font-body-md text-body-md text-on-surface-variant/70">${roundDose(perDoseLowCapped / 1000)} গ্রাম</p>
+        </div>
+        <div class="bg-surface-container rounded-lg p-4">
+          <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রতি ডোজ (উচ্চ)</p>
+          <p class="font-headline-sm text-headline-sm text-primary font-bold">${roundDose(perDoseHighCapped)} মিগ্রা</p>
+          <p class="font-body-md text-body-md text-on-surface-variant/70">${roundDose(perDoseHighCapped / 1000)} গ্রাম</p>
+        </div>
+      </div>
+      <div class="bg-surface-container rounded-lg p-4">
+        <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রতিদিনের মোট মাত্রা</p>
+        <p class="font-headline-sm text-headline-sm text-primary font-bold">${roundDose(dailyLowCapped)} - ${roundDose(dailyHighCapped)} মিগ্রা/দিন</p>
+        <p class="font-body-md text-body-md text-on-surface-variant/70">সর্বোচ্চ: ${med.maxDailyDoseLimit} মিগ্রা/দিন</p>
+      </div>
+      <div class="bg-primary-container/20 rounded-lg p-4">
+        <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রয়োগবিধি</p>
+        <p class="font-body-md text-body-md text-on-surface font-medium">${med.frequency}</p>
+      </div>`;
+
+    const liquidHtml = LIQUID_STRENGTHS.map(ls => {
+      const mgPerMl = ls.mgPer5ml / 5;
+      const mlPerDoseLow = perDoseLowCapped / mgPerMl;
+      const mlPerDoseHigh = perDoseHighCapped / mgPerMl;
+      return `
+        <div class="bg-surface-container rounded-lg p-4">
+          <p class="font-label-md text-label-md text-on-surface-variant mb-1">${ls.label}</p>
+          <p class="font-headline-sm text-headline-sm text-primary font-bold">${formatNum(mlPerDoseLow)} - ${formatNum(mlPerDoseHigh)} মিলি</p>
+          <p class="font-body-md text-body-md text-on-surface-variant/70">প্রতি ডোজ</p>
+        </div>`;
+    }).join("");
+
+    liquidContent.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${liquidHtml}</div>`;
+    liquidInfo.classList.remove("hidden");
+
+  } else {
+    let doseMg = med.dosePerKg * weight;
+    if (med.maxSingleDose && doseMg > med.maxSingleDose) doseMg = med.maxSingleDose;
+
+    let dailyTotal = doseMg * med.maxPerDay;
+    if (med.maxDailyDoseLimit && dailyTotal > med.maxDailyDoseLimit) {
+      dailyTotal = med.maxDailyDoseLimit;
+      doseMg = Math.min(doseMg, dailyTotal / med.maxPerDay);
+    }
+
+    html += `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-surface-container rounded-lg p-4">
+          <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রতি ডোজ</p>
+          <p class="font-headline-sm text-headline-sm text-primary font-bold">${roundDose(doseMg)} মিগ্রা</p>
+          <p class="font-body-md text-body-md text-on-surface-variant/70">${roundDose(doseMg / 1000)} গ্রাম</p>
+        </div>
+        <div class="bg-surface-container rounded-lg p-4">
+          <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রতিদিনের মোট মাত্রা</p>
+          <p class="font-headline-sm text-headline-sm text-primary font-bold">${roundDose(dailyTotal)} মিগ্রা/দিন</p>
+          <p class="font-body-md text-body-md text-on-surface-variant/70">সর্বোচ্চ ${med.maxPerDay} বার</p>
+        </div>
+      </div>
+      <div class="bg-primary-container/20 rounded-lg p-4">
+        <p class="font-label-md text-label-md text-on-surface-variant mb-1">প্রয়োগবিধি</p>
+        <p class="font-body-md text-body-md text-on-surface font-medium">${med.frequency} (সর্বোচ্চ ${med.maxPerDay} বার/দিন)</p>
+      </div>`;
+
+    if (med.hasLiquid) {
+      const liquidHtml = LIQUID_STRENGTHS.map(ls => {
+        const mgPerMl = ls.mgPer5ml / 5;
+        const mlPerDose = doseMg / mgPerMl;
+        return `
+          <div class="bg-surface-container rounded-lg p-4">
+            <p class="font-label-md text-label-md text-on-surface-variant mb-1">${ls.label}</p>
+            <p class="font-headline-sm text-headline-sm text-primary font-bold">${formatNum(mlPerDose)} মিলি</p>
+            <p class="font-body-md text-body-md text-on-surface-variant/70">প্রতি ডোজ</p>
+          </div>`;
+      }).join("");
+
+      liquidContent.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${liquidHtml}</div>`;
+      liquidInfo.classList.remove("hidden");
+    } else {
+      liquidInfo.classList.add("hidden");
+    }
+  }
+
+  resultContent.innerHTML = html;
+  resultSection.classList.remove("hidden");
+}
+
+document.getElementById("calculateBtn").addEventListener("click", calculate);
+
+document.querySelectorAll("#medicineSelect, #weightInput, #ageInput").forEach(el => {
+  el.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") calculate();
+  });
+});
+</script>
+</body>
+</html>

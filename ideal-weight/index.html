@@ -63,6 +63,17 @@ tailwind.config = {
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "আদর্শ ওজন ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "উচ্চতা অনুযায়ী আপনার আদর্শ ওজন ও স্বাস্থ্যকর ওজন সীমা নির্ণয় করুন। এশিয়ান জনগোষ্ঠীর জন্য সমন্বিত ডেভিন ফর্মুলা।",
+  "url": "https://banglabmi.com/ideal-weight/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Ideal Weight Calculator" }
+}
+</script>
 <style>
 .bmi-gradient {
     background: linear-gradient(135deg, #00796b 0%, #005e53 100%);
@@ -91,6 +102,9 @@ tailwind.config = {
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
 <a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
 <a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
 </nav>
 <button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
 </div>
@@ -100,6 +114,9 @@ tailwind.config = {
 <a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
 <a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
 <a class="block font-body-md text-primary font-bold" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
 </div>
 </header>
 
@@ -215,18 +232,32 @@ tailwind.config = {
 <h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
 <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
 </div>
-<div class="grid grid-cols-2 gap-stack-lg">
+<div class="grid grid-cols-3 gap-stack-lg">
 <div>
 <h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
 <a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
 <a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
 <a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
 <a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
 </div>
 <div>
 <h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
-<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="#">গোপনীয়তা নীতি</a>
-<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="#">যোগাযোগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
 </div>
 </div>
 </div>

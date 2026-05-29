@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>হৃদয় বয়স ক্যালকুলেটর — বাংলা বিএমআই | Heart Age Calculator</title>
+<meta name="description" content="বিনামূল্যে হৃদয় বয়স ক্যালকুলেটর — আপনার ধূমপান, ডায়াবেটিস, রক্তচাপ, ওজন ও শারীরিক কার্যকলাপের ভিত্তিতে আপনার হৃদয়ের প্রকৃত বয়স জানুন। বাংলা বিএমআই।">
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "হৃদয় বয়স ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "বিনামূল্যে হৃদয় বয়স ক্যালকুলেটর — আপনার ধূমপান, ডায়াবেটিস, রক্তচাপ, ওজন ও শারীরিক কার্যকলাপের ভিত্তিতে আপনার হৃদয়ের প্রকৃত বয়স জানুন।",
+  "url": "https://banglabmi.com/heart-age/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Heart Age Calculator" }
+}
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-16 md:py-20 px-margin-mobile" style="background: linear-gradient(135deg, #005e53 0%, #00796b 50%, #004d40 100%);">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">হৃদয় বয়স ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">Heart Age Calculator — আপনার হৃদয়ের বাস্তব বয়স জানুন</p>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-gutter">
+<div class="lg:col-span-3">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg md:p-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">favorite</span>
+আপনার তথ্য দিন
+</h2>
+
+<form id="heartAgeForm" class="space-y-5">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">বয়স (১৮-১০০)</label>
+<input id="age" type="number" min="18" max="100" placeholder="যেমন: ৩০" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" required>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">লিঙ্গ</label>
+<div class="flex gap-4 pt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="gender" value="male" class="accent-primary w-4 h-4" checked>
+<span class="font-body-md text-body-md text-on-surface">পুরুষ</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="gender" value="female" class="accent-primary w-4 h-4">
+<span class="font-body-md text-body-md text-on-surface">মহিলা</span>
+</label>
+</div>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">উচ্চতা (সেমি)</label>
+<input id="height" type="number" step="0.1" min="50" max="250" placeholder="যেমন: ১৬৫" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" required>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">ওজন (কেজি)</label>
+<input id="weight" type="number" step="0.1" min="20" max="300" placeholder="যেমন: ৬৫" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" required>
+</div>
+</div>
+
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">সিস্টোলিক রক্তচাপ (মিমি এইচজি)</label>
+<input id="bp" type="number" min="80" max="250" placeholder="যেমন: ১২০" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" required>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">ধূমপান</label>
+<div class="flex gap-4 pt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="smoking" value="yes" class="accent-primary w-4 h-4">
+<span class="font-body-md text-body-md text-on-surface">হ্যাঁ</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="smoking" value="no" class="accent-primary w-4 h-4" checked>
+<span class="font-body-md text-body-md text-on-surface">না</span>
+</label>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">ডায়াবেটিস</label>
+<div class="flex gap-4 pt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="diabetes" value="yes" class="accent-primary w-4 h-4">
+<span class="font-body-md text-body-md text-on-surface">হ্যাঁ</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input type="radio" name="diabetes" value="no" class="accent-primary w-4 h-4" checked>
+<span class="font-body-md text-body-md text-on-surface">না</span>
+</label>
+</div>
+</div>
+</div>
+
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1.5">শারীরিক কার্যকলাপ</label>
+<select id="activity" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+<option value="inactive">নিষ্ক্রিয় (বেশিরভাগ সময় বসে থাকেন)</option>
+<option value="moderate">মধ্যম (সপ্তাহে ২-৩ বার হাঁটেন)</option>
+<option value="active">সক্রিয় (নিয়মিত ব্যায়াম করেন)</option>
+</select>
+</div>
+
+<button type="submit" class="w-full bg-primary text-white font-headline-sm text-headline-sm py-4 rounded-xl hover:brightness-110 transition-all cursor-pointer shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">monitor_heart</span>
+হৃদয় বয়স গণনা করুন
+</button>
+</form>
+</div>
+</div>
+
+<div class="lg:col-span-2">
+<div id="resultCard" class="hidden bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg md:p-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">heart_plus</span>
+আপনার ফলাফল
+</h2>
+
+<div id="resultBody"></div>
+</div>
+
+<div id="infoCard" class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg md:p-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+হৃদয় বয়স কী?
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+আপনার হৃদয় বয়স আপনার প্রকৃত বয়সের চেয়ে বেশি বা কম হতে পারে। এটি আপনার জীবনযাত্রা, অভ্যাস ও শারীরিক অবস্থার উপর নির্ভর করে। নিয়মিত ব্যায়াম, স্বাস্থ্যকর খাদ্যাভ্যাস ও ধূমপান পরিহার করলে আপনার হৃদয় বয়স কম থাকবে।
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+এই ক্যালকুলেটরটি কেবলমাত্র একটি শিক্ষামূলক সরঞ্জাম। সঠিক রোগ নির্ণয়ের জন্য দয়া করে একজন নিবন্ধিত চিকিৎসকের পরামর্শ নিন।
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bg-surface-container-low py-stack-lg">
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg md:p-8">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error shrink-0 mt-0.5">warning</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">গুরুত্বপূর্ণ সতর্কতা</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+এই ক্যালকুলেটরটি কেবলমাত্র শিক্ষামূলক ও সচেতনতা বৃদ্ধির উদ্দেশ্যে তৈরি করা হয়েছে। এটি কোনো চিকিৎসা পরামর্শ বা রোগ নির্ণয়ের বিকল্প নয়। আপনার হৃদরোগের ঝুঁকি সম্পর্কে জানতে এবং উপযুক্ত চিকিৎসা পেতে দয়া করে একজন নিবন্ধিত চিকিৎসক বা কার্ডিওলজিস্টের সাথে পরামর্শ করুন। জরুরি অবস্থায় ৯৯৯ নম্বরে কল করুন।
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 text-center">ঝুঁকির মাত্রা বোঝা</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg text-center">
+<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-green-700 text-3xl">check_circle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">নিম্ন ঝুঁকি</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">হৃদয় বয়স আপনার প্রকৃত বয়সের কাছাকাছি। ভালো অভ্যাস বজায় রাখুন।</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg text-center">
+<div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-yellow-700 text-3xl">warning</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">মধ্যম ঝুঁকি</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">হৃদয় বয়স বাস্তব বয়সের চেয়ে বেশি। জীবনযাত্রায় পরিবর্তন প্রয়োজন।</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm p-stack-lg text-center">
+<div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-red-700 text-3xl">dangerous</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">উচ্চ ঝুঁকি</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">হৃদয় বয়স অনেক বেশি। দ্রুত চিকিৎসকের পরামর্শ নিন।</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md font-bold" href="/heart-age/">হৃদয় বয়স</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById("heartAgeForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const age = parseInt(document.getElementById("age").value);
+  const gender = document.querySelector('input[name="gender"]:checked').value;
+  const height = parseFloat(document.getElementById("height").value);
+  const weight = parseFloat(document.getElementById("weight").value);
+  const bp = parseInt(document.getElementById("bp").value);
+  const smoking = document.querySelector('input[name="smoking"]:checked').value;
+  const diabetes = document.querySelector('input[name="diabetes"]:checked').value;
+  const activity = document.getElementById("activity").value;
+
+  const heightM = height / 100;
+  const bmi = weight / (heightM * heightM);
+
+  let heartAge = age;
+  const riskFactors = [];
+
+  if (smoking === "yes") {
+    heartAge += 8;
+    riskFactors.push({ icon: "smoking_rooms", label: "ধূমপান", years: 8 });
+  }
+  if (diabetes === "yes") {
+    heartAge += 5;
+    riskFactors.push({ icon: "monitor_heart", label: "ডায়াবেটিস", years: 5 });
+  }
+  if (bp > 140) {
+    heartAge += 5;
+    riskFactors.push({ icon: "blood_pressure", label: "উচ্চ রক্তচাপ", years: 5 });
+  }
+  if (bmi > 30) {
+    heartAge += 5;
+    riskFactors.push({ icon: "scale", label: "স্থূলতা (বিএমআই > ৩০)", years: 5 });
+  } else if (bmi > 25) {
+    heartAge += 3;
+    riskFactors.push({ icon: "scale", label: "অতিরিক্ত ওজন (বিএমআই > ২৫)", years: 3 });
+  }
+  if (activity === "inactive") {
+    heartAge += 3;
+    riskFactors.push({ icon: "directions_walk", label: "শারীরিক নিষ্ক্রিয়তা", years: 3 });
+  }
+  if (gender === "male") {
+    heartAge += 2;
+    riskFactors.push({ icon: "male", label: "পুরুষ লিঙ্গ", years: 2 });
+  }
+
+  const diff = heartAge - age;
+
+  let riskLevel, riskColor, riskBg, riskText;
+  if (diff <= 3) {
+    riskLevel = "নিম্ন";
+    riskColor = "text-green-700";
+    riskBg = "bg-green-50 border-green-200";
+    riskText = "আপনার হৃদয় বয়স আপনার প্রকৃত বয়সের কাছাকাছি। ভালো অভ্যাস বজায় রাখুন এবং নিয়মিত স্বাস্থ্য পরীক্ষা করান।";
+  } else if (diff <= 10) {
+    riskLevel = "মধ্যম";
+    riskColor = "text-yellow-700";
+    riskBg = "bg-yellow-50 border-yellow-200";
+    riskText = "আপনার হৃদয় বয়স আপনার প্রকৃত বয়সের চেয়ে বেশি। জীবনযাত্রায় পরিবর্তন আনা জরুরি।";
+  } else {
+    riskLevel = "উচ্চ";
+    riskColor = "text-red-700";
+    riskBg = "bg-red-50 border-red-200";
+    riskText = "আপনার হৃদয় বয়স অনেক বেশি। দ্রুত একজন চিকিৎসকের পরামর্শ নিন।";
+  }
+
+  const recommendations = [];
+  if (smoking === "yes") recommendations.push("ধূমপান ত্যাগ করুন — এটি আপনার হৃদয়ের জন্য সবচেয়ে বড় ঝুঁকি।");
+  if (bmi > 25) recommendations.push("ওজন কমান — স্বাস্থ্যকর খাদ্যাভ্যাস ও নিয়মিত ব্যায়াম শুরু করুন।");
+  if (bp > 140) recommendations.push("রক্তচাপ নিয়ন্ত্রণে রাখুন — লবণ কম খান এবং নিয়মিত ওষুধ সেবন করুন।");
+  if (activity === "inactive") recommendations.push("প্রতিদিন কমপক্ষে ৩০ মিনিট হাঁটার চেষ্টা করুন।");
+  if (diabetes === "yes") recommendations.push("ডায়াবেটিস নিয়ন্ত্রণে রাখুন — নিয়মিত রক্ত পরীক্ষা করান ও চিকিৎসকের পরামর্শ নিন।");
+  if (recommendations.length === 0) recommendations.push("আপনার বর্তমান অভ্যাস ভালো। নিয়মিত স্বাস্থ্য পরীক্ষা করাতে থাকুন এবং সুস্থ জীবনযাত্রা বজায় রাখুন।");
+
+  const resultBody = document.getElementById("resultBody");
+  resultBody.innerHTML = `
+    <div class="mb-6 p-6 rounded-xl border-2 ${riskBg} text-center">
+      <div class="flex items-center justify-center gap-3 mb-3">
+        <span class="material-symbols-outlined text-4xl ${riskColor}">favorite</span>
+        <span class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg font-bold ${riskColor}">${heartAge}</span>
+        <span class="font-headline-sm text-headline-sm ${riskColor}">বছর</span>
+      </div>
+      <p class="font-body-lg text-body-lg text-on-surface font-medium">আপনার হৃদয় বয়স</p>
+    </div>
+
+    <div class="flex items-center justify-between py-4 border-b border-outline-variant/20">
+      <span class="font-body-md text-body-md text-on-surface-variant">আপনার প্রকৃত বয়স</span>
+      <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${age} বছর</span>
+    </div>
+    <div class="flex items-center justify-between py-4 border-b border-outline-variant/20">
+      <span class="font-body-md text-body-md text-on-surface-variant">পার্থক্য</span>
+      <span class="font-headline-sm text-headline-sm font-bold ${diff > 0 ? 'text-error' : 'text-green-700'}">${diff > 0 ? '+' : ''}${diff} বছর</span>
+    </div>
+    <div class="flex items-center justify-between py-4 border-b border-outline-variant/20">
+      <span class="font-body-md text-body-md text-on-surface-variant">বডি মাস ইনডেক্স (বিএমআই)</span>
+      <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${bmi.toFixed(1)}</span>
+    </div>
+    <div class="flex items-center justify-between py-4 border-b border-outline-variant/20 mb-4">
+      <span class="font-body-md text-body-md text-on-surface-variant">ঝুঁকির মাত্রা</span>
+      <span class="font-label-md text-label-md px-4 py-1.5 rounded-full font-bold ${riskColor} ${riskBg}">${riskLevel}</span>
+    </div>
+
+    <div class="mb-6">
+      <p class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low p-4 rounded-lg">${riskText}</p>
+    </div>
+
+    ${riskFactors.length > 0 ? `
+    <div class="mb-6">
+      <h4 class="font-headline-sm text-headline-sm text-on-surface mb-3">ঝুঁকির কারণসমূহ</h4>
+      <div class="space-y-2">
+        ${riskFactors.map(f => `
+          <div class="flex items-center justify-between py-2 px-3 bg-surface-container-low rounded-lg">
+            <span class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+              <span class="material-symbols-outlined text-primary text-xl">${f.icon}</span>
+              ${f.label}
+            </span>
+            <span class="font-label-md text-label-md text-on-surface font-medium">+${f.years} বছর</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    ` : ""}
+
+    <div class="bg-primary-fixed/20 rounded-xl p-5 border border-primary-fixed-dim/30">
+      <h4 class="font-headline-sm text-headline-sm text-primary mb-3 flex items-center gap-2">
+        <span class="material-symbols-outlined">lightbulb</span>
+        সুপারিশ
+      </h4>
+      <ul class="space-y-2">
+        ${recommendations.map(r => `
+          <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">check_circle</span>
+            ${r}
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+  `;
+
+  document.getElementById("resultCard").classList.remove("hidden");
+  document.getElementById("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+</body>
+</html>

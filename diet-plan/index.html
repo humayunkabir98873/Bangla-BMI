@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ডায়েট প্ল্যান ক্যালকুলেটর — বাংলা বিএমআই | Bangla BMI Diet Planner</title>
+<meta name="description" content="বয়স, ওজন ও উচ্চতা অনুযায়ী ব্যক্তিগতকৃত ডায়েট প্ল্যান — ক্যালরি লক্ষ্য, ম্যাক্রোনিউট্রিয়েন্ট ব্রেকডাউন ও নমুনা খাবার পরিকল্পনা।">
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ডায়েট প্ল্যান ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "বয়স, ওজন ও উচ্চতা অনুযায়ী ব্যক্তিগতকৃত ডায়েট প্ল্যান। ক্যালরি লক্ষ্য, ম্যাক্রোনিউট্রিয়েন্ট ব্রেকডাউন ও নমুনা খাবার পরিকল্পনা।",
+  "url": "https://banglabmi.com/diet-plan/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Diet Plan Calculator" }
+}
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-primary font-bold" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-12 md:py-16 px-margin-mobile">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">ডায়েট প্ল্যান ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">আপনার বয়স, ওজন ও উচ্চতা অনুযায়ী ব্যক্তিগতকৃত খাদ্য পরিকল্পনা</p>
+</section>
+
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop -mt-8 relative z-20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-5">
+<div class="glass-card rounded-xl p-stack-lg shadow-lg">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2"><span class="material-symbols-outlined">edit_note</span> আপনার তথ্য দিন</h2>
+<form class="space-y-6" id="dietForm">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">লিঙ্গ</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer">
+<input checked class="hidden peer" name="gender" type="radio" value="male"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">male</span> পুরুষ
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="gender" type="radio" value="female"/>
+<div class="flex items-center justify-center gap-2 p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined">female</span> নারী
+</div>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="age">বয়স (বছর)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg bg-surface-container-lowest font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="age" min="10" max="100" type="number" required/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="weight">ওজন (কেজি)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg bg-surface-container-lowest font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="weight" min="20" max="300" step="0.1" type="number" required/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="height">উচ্চতা (সেমি)</label>
+<input class="w-full p-3 border border-outline-variant rounded-lg bg-surface-container-lowest font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="height" min="100" max="250" step="0.1" type="number" required/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="activity">শারীরিক কার্যকলাপ</label>
+<select class="w-full p-3 border border-outline-variant rounded-lg bg-surface-container-lowest font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="activity">
+<option value="1.2">বসে কাজ করা, ব্যায়াম নেই</option>
+<option value="1.375">সপ্তাহে ১-৩ দিন হালকা ব্যায়াম</option>
+<option value="1.55">সপ্তাহে ৩-৫ দিন মাঝারি ব্যায়াম</option>
+<option value="1.725">সপ্তাহে ৬-৭ দিন কঠোর ব্যায়াম</option>
+<option value="1.9">প্রতিদিন কঠোর পরিশ্রম + ব্যায়াম</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">আপনার লক্ষ্য</label>
+<div class="flex gap-2">
+<label class="flex-1 cursor-pointer">
+<input checked class="hidden peer" name="goal" type="radio" value="lose"/>
+<div class="text-center p-3 border border-outline-variant rounded-lg peer-checked:bg-tertiary peer-checked:text-on-tertiary peer-checked:border-tertiary transition-all">
+<span class="material-symbols-outlined block mb-1">trending_down</span>
+<span class="font-label-sm text-label-sm">ওজন কমানো</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="goal" type="radio" value="maintain"/>
+<div class="text-center p-3 border border-outline-variant rounded-lg peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all">
+<span class="material-symbols-outlined block mb-1">balance</span>
+<span class="font-label-sm text-label-sm">ওজন ধরে রাখা</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="hidden peer" name="goal" type="radio" value="gain"/>
+<div class="text-center p-3 border border-outline-variant rounded-lg peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all">
+<span class="material-symbols-outlined block mb-1">trending_up</span>
+<span class="font-label-sm text-label-sm">ওজন বাড়ানো</span>
+</div>
+</label>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 px-6 rounded-full font-headline-sm text-headline-sm shadow-md hover:brightness-110 transition-all cursor-pointer flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">auto_awesome</span> ডায়েট প্ল্যান তৈরি করুন
+</button>
+</form>
+</div>
+</div>
+
+<div class="lg:col-span-7 space-y-stack-md" id="resultArea">
+<div class="glass-card rounded-xl p-stack-lg shadow-lg text-center">
+<span class="material-symbols-outlined text-5xl text-outline-variant mb-4">restaurant</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">আপনার ডায়েট প্ল্যান অপেক্ষায়</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">উপরের ফর্ম পূরণ করে আপনার ব্যক্তিগতকৃত খাদ্য পরিকল্পনা তৈরি করুন।</p>
+</div>
+</div>
+</div>
+</div>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop pb-stack-lg mt-stack-lg">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant p-stack-md rounded-xl flex gap-4 items-start border border-tertiary/10">
+<span class="material-symbols-outlined mt-1 shrink-0">info</span>
+<p class="font-body-md text-body-md">সতর্কতা: এই ডায়েট প্ল্যান শুধুমাত্র সাধারণ তথ্যের জন্য। এটি কোনো চিকিৎসা পরামর্শ নয়। কোনো ডায়েট শুরু করার আগে পুষ্টিবিদ বা চিকিৎসকের পরামর্শ নিন। ডায়াবেটিস, কিডনি রোগ বা অন্য কোনো শারীরিক জটিলতা থাকলে বিশেষ সতর্কতা প্রয়োজন।</p>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('dietForm').addEventListener('submit', function(e) {
+e.preventDefault();
+
+const age = parseFloat(document.getElementById('age').value);
+const weight = parseFloat(document.getElementById('weight').value);
+const height = parseFloat(document.getElementById('height').value);
+const gender = document.querySelector('input[name="gender"]:checked').value;
+const activity = parseFloat(document.getElementById('activity').value);
+const goal = document.querySelector('input[name="goal"]:checked').value;
+
+if (!age || !weight || !height) return;
+
+let bmr;
+if (gender === 'male') {
+bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+} else {
+bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+}
+
+const tdee = Math.round(bmr * activity);
+let calorieTarget, goalLabel, goalColor, goalIcon;
+if (goal === 'lose') {
+calorieTarget = tdee - 500;
+goalLabel = 'ওজন কমানো';
+goalColor = 'text-tertiary';
+goalIcon = 'trending_down';
+if (calorieTarget < 1200) calorieTarget = 1200;
+} else if (goal === 'gain') {
+calorieTarget = tdee + 500;
+goalLabel = 'ওজন বাড়ানো';
+goalColor = 'text-secondary';
+goalIcon = 'trending_up';
+} else {
+calorieTarget = tdee;
+goalLabel = 'ওজন ধরে রাখা';
+goalColor = 'text-primary';
+goalIcon = 'balance';
+}
+
+let proteinRatio, carbRatio, fatRatio;
+if (goal === 'gain') {
+proteinRatio = 0.35; carbRatio = 0.40; fatRatio = 0.25;
+} else if (goal === 'lose') {
+proteinRatio = 0.35; carbRatio = 0.35; fatRatio = 0.30;
+} else {
+proteinRatio = 0.30; carbRatio = 0.45; fatRatio = 0.25;
+}
+
+const proteinG = Math.round((calorieTarget * proteinRatio) / 4);
+const carbG = Math.round((calorieTarget * carbRatio) / 4);
+const fatG = Math.round((calorieTarget * fatRatio) / 9);
+
+const resultArea = document.getElementById('resultArea');
+resultArea.innerHTML = `
+<div class="glass-card rounded-xl p-stack-lg shadow-lg">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-14 h-14 bg-primary-container/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">${goalIcon}</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">আপনার ডায়েট প্ল্যান</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">লক্ষ্য: <span class="${goalColor} font-bold">${goalLabel}</span></p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-container-low rounded-xl p-4 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">বেসাল মেটাবলিক রেট</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold">${Math.round(bmr)}</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ক্যালরি/দিন</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">মোট দৈনিক চাহিদা</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold">${tdee}</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ক্যালরি/দিন</p>
+</div>
+<div class="bg-primary/10 rounded-xl p-4 text-center border-2 border-primary/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">টার্গেট ক্যালরি</p>
+<p class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold">${calorieTarget}</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">ক্যালরি/দিন</p>
+</div>
+</div>
+
+<div class="bg-surface-container-low rounded-xl p-stack-md mb-6">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">ম্যাক্রোনিউট্রিয়েন্ট ব্রেকডাউন</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface">প্রোটিন</span>
+<span class="font-label-md text-label-md text-on-surface-variant">${proteinG} গ্রাম (${Math.round(proteinRatio * 100)}%)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-3 overflow-hidden">
+<div class="bg-tertiary h-3 rounded-full transition-all duration-700" style="width:${proteinRatio * 100}%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">ডিম, মুরগি, মাছ, ডাল, বাদাম, দুধ</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface">কার্বোহাইড্রেট</span>
+<span class="font-label-md text-label-md text-on-surface-variant">${carbG} গ্রাম (${Math.round(carbRatio * 100)}%)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-3 rounded-full transition-all duration-700" style="width:${carbRatio * 100}%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">ভাত, রুটি, ওটস, শাকসবজি, ফল</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface">চর্বি</span>
+<span class="font-label-md text-label-md text-on-surface-variant">${fatG} গ্রাম (${Math.round(fatRatio * 100)}%)</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-3 overflow-hidden">
+<div class="bg-secondary h-3 rounded-full transition-all duration-700" style="width:${fatRatio * 100}%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">স্বাস্থ্যকর তেল, বাদাম, অ্যাভোকাডো, ঘি</p>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container-low rounded-xl p-stack-md">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-4">নমুনা খাবার পরিকল্পনা</h4>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-orange-600 text-sm">wb_sunny</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">সকাল (নাস্তা)</p>
+<p class="font-body-md text-body-md text-on-surface-variant">ওটস/মুড়ি + দুধ + কলা + বাদাম — প্রায় ${Math.round(calorieTarget * 0.25)} ক্যালরি</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-yellow-600 text-sm">light_mode</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">মধ্যাহ্ন (দুপুর)</p>
+<p class="font-body-md text-body-md text-on-surface-variant">ভাত + ডাল + মাছ/মুরগি + সবজি — প্রায় ${Math.round(calorieTarget * 0.35)} ক্যালরি</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-sm">cloud</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">বিকাল (হালকা)</p>
+<p class="font-body-md text-body-md text-on-surface-variant">ফল + ছোলা/বাদাম + চা — প্রায় ${Math.round(calorieTarget * 0.15)} ক্যালরি</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-purple-600 text-sm">nights_stay</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">রাত (রাতের খাবার)</p>
+<p class="font-body-md text-body-md text-on-surface-variant">রুটি/ভাত + সবজি + ডিম/মাছ — প্রায় ${Math.round(calorieTarget * 0.25)} ক্যালরি</p>
+</div>
+</div>
+</div>
+</div>
+
+${goal === 'lose' ? `
+<div class="mt-4 p-stack-md bg-tertiary-fixed/20 rounded-xl border border-tertiary/10">
+<div class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-tertiary">lightbulb</span>
+<div>
+<p class="font-label-md text-label-md text-tertiary font-bold">ওজন কমানোর টিপস</p>
+<ul class="font-body-md text-body-md text-on-surface-variant mt-2 list-disc pl-4 space-y-1">
+<li>প্রক্রিয়াজাত খাবার ও চিনিযুক্ত পানীয় এড়িয়ে চলুন</li>
+<li>প্রতিদিন কমপক্ষে ৩০ মিনিট ব্যায়াম করুন</li>
+<li>পর্যাপ্ত পানি পান করুন — <a href="/water/" class="text-primary underline">পানি ক্যালকুলেটর</a> ব্যবহার করুন</li>
+<li>ভাতের পরিমাণ নিয়ন্ত্রণ করুন, শাকসবজি বাড়ান</li>
+<li>রাতে হালকা খাবার খান</li>
+</ul>
+</div>
+</div>
+</div>
+` : ''}
+${goal === 'gain' ? `
+<div class="mt-4 p-stack-md bg-secondary-fixed/20 rounded-xl border border-secondary/10">
+<div class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary">lightbulb</span>
+<div>
+<p class="font-label-md text-label-md text-secondary font-bold">ওজন বাড়ানোর টিপস</p>
+<ul class="font-body-md text-body-md text-on-surface-variant mt-2 list-disc pl-4 space-y-1">
+<li>প্রতিটি খাবারে প্রোটিন সমৃদ্ধ খাবার রাখুন</li>
+<li>দুধ, ডিম, বাদাম, কলা বেশি করে খান</li>
+<li>দিনে ৫-৬ বার অল্প অল্প করে খান</li>
+<li>প্রতিরোধক্ষমতা বাড়াতে ভারোত্তোলন ব্যায়াম করুন</li>
+</ul>
+</div>
+</div>
+</div>
+` : ''}
+${goal === 'maintain' ? `
+<div class="mt-4 p-stack-md bg-primary-fixed/20 rounded-xl border border-primary/10">
+<div class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<div>
+<p class="font-label-md text-label-md text-primary font-bold">ওজন ধরে রাখার টিপস</p>
+<ul class="font-body-md text-body-md text-on-surface-variant mt-2 list-disc pl-4 space-y-1">
+<li>সুষম খাদ্যাভ্যাস বজায় রাখুন</li>
+<li>সপ্তাহে কমপক্ষে ১৫০ মিনিট ব্যায়াম করুন</li>
+<li>নিয়মিত ওজন পরীক্ষা করুন</li>
+<li><a href="/calorie/" class="text-primary underline">ক্যালরি ক্যালকুলেটর</a> দিয়ে মাঝে মাঝে চাহিদা যাচাই করুন</li>
+</ul>
+</div>
+</div>
+</div>
+` : ''}
+
+<div class="mt-4 text-center">
+<a href="/exercise-guide/" class="inline-flex items-center gap-2 bg-surface text-primary border border-primary px-6 py-2.5 rounded-full font-label-md text-label-md hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined text-sm">fitness_center</span>
+ব্যক্তিগতকৃত ব্যায়াম গাইড দেখুন
+</a>
+</div>
+</div>
+`;
+});
+</script>
+</body>
+</html>

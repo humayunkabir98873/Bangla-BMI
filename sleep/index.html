@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ঘুম ক্যালকুলেটর — বাংলা বিএমআই | Sleep Cycle Calculator</title>
+<meta name="description" content="ঘুম ক্যালকুলেটর — আপনার ঘুমের সময় বের করুন। স্লিপ সাইকেল ক্যালকুলেটর ব্যবহার করে আদর্শ ঘুমের সময় ও জাগরণের সময় জানুন। বাংলা বিএমআই">
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-highest": "#d9e3f9", "primary-fixed": "#97f3e2",
+        "secondary-fixed": "#d4e6e5", "secondary-fixed-dim": "#b8cac9",
+        "on-error": "#ffffff", "surface-container": "#e7eeff",
+        "surface-container-high": "#dee8ff", "outline-variant": "#bdc9c5",
+        "on-tertiary-container": "#ffe8e2", "surface-variant": "#d9e3f9",
+        "tertiary-fixed": "#ffdbd0", "inverse-on-surface": "#ebf1ff",
+        "surface-container-low": "#f0f3ff", "on-error-container": "#93000a",
+        "surface-container-lowest": "#ffffff", "primary": "#005e53",
+        "primary-fixed-dim": "#7ad7c6", "on-secondary": "#ffffff",
+        "error": "#ba1a1a", "on-tertiary-fixed-variant": "#852300",
+        "on-primary": "#ffffff", "surface-tint": "#006b5e",
+        "on-secondary-fixed-variant": "#3a4a49", "on-primary-fixed": "#00201b",
+        "surface": "#f9f9ff", "outline": "#6e7a76",
+        "on-secondary-fixed": "#0e1e1e", "surface-bright": "#f9f9ff",
+        "on-surface": "#121c2c", "background": "#f9f9ff",
+        "on-primary-fixed-variant": "#005047", "primary-container": "#00796b",
+        "on-surface-variant": "#3e4946", "inverse-primary": "#7ad7c6",
+        "tertiary-fixed-dim": "#ffb59f", "on-tertiary": "#ffffff",
+        "error-container": "#ffdad6", "tertiary": "#9a2a00",
+        "on-tertiary-fixed": "#3a0a00", "on-secondary-container": "#576867",
+        "tertiary-container": "#bd4117", "secondary-container": "#d4e6e5",
+        "surface-dim": "#d0daf0", "on-primary-container": "#a1feec",
+        "secondary": "#516161", "inverse-surface": "#273141",
+        "on-background": "#121c2c"
+      },
+      borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+      spacing: {
+        "container-max-width": "1200px", "stack-md": "16px",
+        "margin-desktop": "32px", "margin-mobile": "16px",
+        "stack-sm": "8px", "unit": "8px", "stack-lg": "32px", "gutter": "24px"
+      },
+      fontFamily: {
+        "label-sm": ["Inter"], "body-md": ["Hind Siliguri"],
+        "display-lg-mobile": ["Hind Siliguri"], "headline-md": ["Hind Siliguri"],
+        "headline-sm": ["Hind Siliguri"], "display-lg": ["Hind Siliguri"],
+        "body-lg": ["Hind Siliguri"], "label-md": ["Inter"]
+      },
+      fontSize: {
+        "label-sm": ["12px", {lineHeight: "16px", fontWeight: "500"}],
+        "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}],
+        "display-lg-mobile": ["32px", {lineHeight: "40px", fontWeight: "700"}],
+        "headline-md": ["28px", {lineHeight: "36px", fontWeight: "600"}],
+        "headline-sm": ["22px", {lineHeight: "30px", fontWeight: "600"}],
+        "display-lg": ["40px", {lineHeight: "52px", fontWeight: "700"}],
+        "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}],
+        "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "500"}]
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "ঘুম ক্যালকুলেটর — বাংলা বিএমআই",
+  "description": "Sleep Cycle Calculator — আপনার ঘুমের সময় বের করুন। আদর্শ ঘুমের সময় ও জাগরণের সময় জানুন।",
+  "url": "https://banglabmi.com/sleep/",
+  "inLanguage": "bn-BD",
+  "about": { "@type": "Thing", "name": "Sleep Calculator" }
+}
+</script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 md:h-20 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-3">
+<a href="/">
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 20 Q 12 6, 16 20 T 22 20" stroke="#00796B" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="16" cy="20" r="10" stroke="#00796B" stroke-width="1.5" fill="white"/>
+<path d="M12 20 H 20 M 16 16 V 24" stroke="#00796B" stroke-width="2"/>
+<text x="32" y="28" font-family="Hind Siliguri, sans-serif" font-size="16" font-weight="bold" fill="#00796B">বাংলা বিএমআই</text>
+</svg>
+</a>
+</div>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/">হোম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/bmi/">বিএমআই</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/calorie/">ক্যালরি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/water/">পানি</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/ideal-weight/">ওজন</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/diet-plan/">ডায়েট</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/exercise-guide/">ব্যায়াম</a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors" href="/blog/">ব্লগ</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-primary" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">menu</button>
+</div>
+<div id="mobileNav" class="hidden md:hidden bg-surface border-t border-outline-variant px-margin-mobile py-stack-md space-y-2">
+<a class="block font-body-md text-on-surface-variant" href="/">হোম</a>
+<a class="block font-body-md text-on-surface-variant" href="/bmi/">বিএমআই</a>
+<a class="block font-body-md text-on-surface-variant" href="/calorie/">ক্যালরি</a>
+<a class="block font-body-md text-on-surface-variant" href="/water/">পানি</a>
+<a class="block font-body-md text-on-surface-variant" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block font-body-md text-on-surface-variant" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block font-body-md text-on-surface-variant" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block font-body-md text-on-surface-variant" href="/blog/">ব্লগ</a>
+</div>
+</header>
+
+<main>
+<section class="bmi-gradient text-white text-center py-16 md:py-20 px-margin-mobile">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-2">ঘুম ক্যালকুলেটর</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90">Sleep Cycle Calculator — আদর্শ ঘুমের জন্য সঠিক সময়</p>
+</section>
+
+<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<div class="flex flex-wrap gap-3 mb-stack-lg justify-center">
+<button id="mode1Tab" class="px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer bg-primary text-white border-primary shadow-sm">জাগরণের সময়</button>
+<button id="mode2Tab" class="px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary">শোওয়ার সময়</button>
+</div>
+
+<div id="mode1Panel" class="bg-surface-container-lowest rounded-xl p-stack-lg md:p-8 border border-outline-variant/20 shadow-sm mb-stack-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl text-primary">bedtime</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">জাগরণের সময়</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">আপনি কখন জাগতে চান? নিচে সময় নির্বাচন করুন এবং আদর্শ শোওয়ার সময় দেখুন।</p>
+<div class="max-w-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium block mb-2" for="wakeTime">আপনার জাগরণের সময় নির্বাচন করুন</label>
+<input id="wakeTime" type="time" value="06:00" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-lg font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"/>
+</div>
+<div id="bedtimeResults" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+</div>
+
+<div id="mode2Panel" class="bg-surface-container-lowest rounded-xl p-stack-lg md:p-8 border border-outline-variant/20 shadow-sm mb-stack-lg hidden">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl text-primary">alarm</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">শোওয়ার সময়</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">আপনি কখন শুতে যান? নিচে সময় নির্বাচন করুন এবং আদর্শ জাগরণের সময় দেখুন।</p>
+<div class="max-w-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium block mb-2" for="bedTime">আপনার শোওয়ার সময় নির্বাচন করুন</label>
+<input id="bedTime" type="time" value="23:00" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-lg font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"/>
+</div>
+<div id="wakeResults" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg md:p-8 border border-outline-variant/20 shadow-sm mb-stack-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl text-primary">monitor_heart</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">বয়স ভিত্তিক ঘুমের চাহিদা</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-5">বয়স অনুযায়ী প্রতিদিন কত ঘণ্টা ঘুম দরকার তা জেনে নিন।</p>
+<div class="max-w-xs">
+<label class="font-label-md text-label-md text-on-surface font-medium block mb-2" for="ageGroup">আপনার বয়সের গ্রুপ নির্বাচন করুন</label>
+<select id="ageGroup" class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-lg font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<option value="baby">শিশু (১-২ বছর)</option>
+<option value="toddler">ছোট শিশু (৩-৫ বছর)</option>
+<option value="child">শিশু (৬-১৩ বছর)</option>
+<option value="teen">কিশোর (১৪-১৭ বছর)</option>
+<option value="adult" selected>প্রাপ্তবয়স্ক (১৮-৬৪ বছর)</option>
+<option value="senior">বয়স্ক (৬৫+ বছর)</option>
+</select>
+</div>
+<div id="ageRecommendation" class="mt-5 bg-primary-fixed/20 rounded-lg p-5"></div>
+</div>
+
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg md:p-8 border border-outline-variant/20 shadow-sm mb-stack-lg">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-3xl text-primary">info</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">ঘুমচক্র সম্পর্কে জানুন</h2>
+</div>
+<div class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+<p>আমাদের ঘুম মোটামুটি ৯০ মিনিটের চক্রে পরিচালিত হয়। প্রতিটি চক্রে আমরা দুটি প্রধান ধাপ অতিক্রম করি:</p>
+<div class="bg-surface-container-low rounded-lg p-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">NREM (নন-র‌্যাপিড আই মুভমেন্ট)</h3>
+<p>গভীর ঘুমের ধাপ। এই সময় শরীর নিজেকে মেরামত করে, টিস্যু পুনর্গঠন করে এবং ইমিউন সিস্টেম শক্তিশালী করে। NREM ঘুমের সময় মস্তিষ্ক কম সক্রিয় থাকে এবং স্বপ্ন কম দেখি।</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">REM (র‌্যাপিড আই মুভমেন্ট)</h3>
+<p>হালকা ঘুমের ধাপ, যেখানে আমরা সবচেয়ে বেশি স্বপ্ন দেখি। মস্তিষ্ক খুব সক্রিয় থাকে, চোখ দ্রুত নড়াচড়া করে। REM ঘুম স্মৃতি শক্তিশালীকরণ এবং মানসিক স্বাস্থ্যের জন্য অপরিহার্য।</p>
+</div>
+<p class="mt-3">একটি সম্পূর্ণ রাতে আমরা ৪-৬টি ঘুমচক্র অতিক্রম করি। প্রতিটি চক্রের শেষে জাগ্রত হওয়া সবচেয়ে স্বাস্থ্যকর — কারণ তখন আমরা হালকা ঘুমের ধাপে থাকি। এই ক্যালকুলেটরটি আপনাকে সেই সঠিক সময় বের করতে সাহায্য করবে।</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-stack-lg mb-stack-md">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">বাংলা বিএমআই</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">বাংলাদেশিদের জন্য স্বাস্থ্য ক্যালকুলেটর</p>
+</div>
+<div class="grid grid-cols-3 gap-stack-lg">
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">টুলস</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/bmi/">বিএমআই</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/calorie/">ক্যালরি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/water/">পানি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/ideal-weight/">আদর্শ ওজন</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/diet-plan/">ডায়েট প্ল্যান</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/exercise-guide/">ব্যায়াম গাইড</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/pregnancy/">গর্ভাবস্থা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/medicine/">ওষুধের মাত্রা</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/child-health/">শিশু স্বাস্থ্য</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/dengue/">ডেঙ্গু টুলস</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/health-score/">স্বাস্থ্য স্কোর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/sleep/">ঘুম</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/heart-age/">হৃদয় বয়স</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/blog/">ব্লগ</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">সরকারি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://dghs.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য অধিদপ্তর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://iedcr.gov.bd/" target="_blank" rel="noopener">আইইডিসিআর</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="https://mohfw.gov.bd/" target="_blank" rel="noopener">স্বাস্থ্য মন্ত্রণালয়</a>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-surface font-bold mb-2">আইনি</h5>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/privacy/">গোপনীয়তা নীতি</a>
+<a class="block text-on-surface-variant hover:text-primary font-label-md text-label-md" href="/contact/">যোগাযোগ</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-stack-md text-center text-on-surface-variant font-label-md text-label-md">
+© ২০২৬ বাংলা বিএমআই। সর্বস্বত্ব সংরক্ষিত।
+</div>
+</div>
+</footer>
+
+<script>
+const bd = '০১২৩৪৫৬৭৮৯';
+function bn(n) {
+  return String(n).replace(/\d/g, d => bd[d]);
+}
+
+function fmt12(d) {
+  let h = d.getHours();
+  const m = d.getMinutes();
+  const am = h < 12;
+  h = h % 12 || 12;
+  return bn(String(h).padStart(2, '0')) + ':' + bn(String(m).padStart(2, '0')) + ' ' + (am ? 'AM' : 'PM');
+}
+
+const CYCLE_MS = 90 * 60 * 1000;
+
+const ageData = {
+  baby: { label: 'শিশু (১-২ বছর)', hours: '১১-১৪', range: 'শিশুদের জন্য প্রতিদিন ১১-১৪ ঘণ্টা ঘুম প্রয়োজন। এই বয়সে ঘুম শারীরিক ও মানসিক বিকাশের জন্য অত্যন্ত জরুরি।' },
+  toddler: { label: 'ছোট শিশু (৩-৫ বছর)', hours: '১০-১৩', range: 'ছোট শিশুদের জন্য প্রতিদিন ১০-১৩ ঘণ্টা ঘুম প্রয়োজন। এই সময় মস্তিষ্কের বিকাশ ও শেখার ক্ষমতা বৃদ্ধি পায়।' },
+  child: { label: 'শিশু (৬-১৩ বছর)', hours: '৯-১১', range: 'শিশুদের জন্য প্রতিদিন ৯-১১ ঘণ্টা ঘুম প্রয়োজন। পর্যাপ্ত ঘুম মনোযোগ ও পড়াশোনায় ভালো ফল করতে সাহায্য করে।' },
+  teen: { label: 'কিশোর (১৪-১৭ বছর)', hours: '৮-১০', range: 'কিশোরদের জন্য প্রতিদিন ৮-১০ ঘণ্টা ঘুম প্রয়োজন। এই বয়সে হরমোনের পরিবর্তন ও মানসিক বিকাশের জন্য ঘুম গুরুত্বপূর্ণ।' },
+  adult: { label: 'প্রাপ্তবয়স্ক (১৮-৬৪ বছর)', hours: '৭-৯', range: 'প্রাপ্তবয়স্কদের জন্য প্রতিদিন ৭-৯ ঘণ্টা ঘুম প্রয়োজন। পর্যাপ্ত ঘুম হৃদরোগ, ডায়াবেটিস ও অন্যান্য রোগের ঝুঁকি কমায়।' },
+  senior: { label: 'বয়স্ক (৬৫+ বছর)', hours: '৭-৮', range: 'বয়স্কদের জন্য প্রতিদিন ৭-৮ ঘণ্টা ঘুম প্রয়োজন। বয়স বাড়ার সাথে সাথে ঘুমের ধরণ পরিবর্তন হয়, কিন্তু পর্যাপ্ত ঘুম এখনও অপরিহার্য।' }
+};
+
+function calcBedtimes(wakeVal) {
+  const [hh, mm] = wakeVal.split(':').map(Number);
+  const wake = new Date();
+  wake.setHours(hh, mm, 0, 0);
+  const cycles = [
+    { label: '৬টি চক্র (৯ ঘণ্টা)', n: 6 },
+    { label: '৫টি চক্র (৭.৫ ঘণ্টা)', n: 5 },
+    { label: '৪টি চক্র (৬ ঘণ্টা)', n: 4 }
+  ];
+  return cycles.map(c => {
+    const bed = new Date(wake.getTime() - c.n * CYCLE_MS);
+    return { label: c.label, time: fmt12(bed), sub: 'শুতে যাওয়ার সময়' };
+  });
+}
+
+function calcWakeTimes(bedVal) {
+  const [hh, mm] = bedVal.split(':').map(Number);
+  const bed = new Date();
+  bed.setHours(hh, mm, 0, 0);
+  const cycles = [
+    { label: '৪টি চক্র (৬ ঘণ্টা)', n: 4 },
+    { label: '৫টি চক্র (৭.৫ ঘণ্টা)', n: 5 },
+    { label: '৬টি চক্র (৯ ঘণ্টা)', n: 6 }
+  ];
+  return cycles.map(c => {
+    const wake = new Date(bed.getTime() + c.n * CYCLE_MS);
+    return { label: c.label, time: fmt12(wake), sub: 'জাগরণের সময়' };
+  });
+}
+
+function renderResults(container, items, icon) {
+  if (!items || items.length === 0) {
+    container.innerHTML = '<p class="text-on-surface-variant font-body-md text-body-md col-span-full">দয়া করে একটি সময় নির্বাচন করুন।</p>';
+    return;
+  }
+  container.innerHTML = items.map(item => `
+    <div class="bg-surface-container-low rounded-xl p-5 text-center border border-outline-variant/10 hover:border-primary/30 transition-colors group">
+      <span class="material-symbols-outlined text-2xl text-primary mb-2 block">${icon}</span>
+      <p class="font-label-md text-label-md text-primary font-bold">${item.label}</p>
+      <p class="font-headline-md text-headline-md text-on-surface mt-1">${item.time}</p>
+      <p class="font-label-md text-label-md text-on-surface-variant/70 mt-1">${item.sub}</p>
+    </div>
+  `).join('');
+}
+
+function updateMode1() {
+  const val = document.getElementById('wakeTime').value;
+  if (!val) return;
+  renderResults(document.getElementById('bedtimeResults'), calcBedtimes(val), 'bedtime');
+}
+
+function updateMode2() {
+  const val = document.getElementById('bedTime').value;
+  if (!val) return;
+  renderResults(document.getElementById('wakeResults'), calcWakeTimes(val), 'alarm');
+}
+
+function updateAge() {
+  const key = document.getElementById('ageGroup').value;
+  const d = ageData[key];
+  if (!d) return;
+  document.getElementById('ageRecommendation').innerHTML = `
+    <p class="font-headline-sm text-headline-sm text-primary">${d.hours} ঘণ্টা</p>
+    <p class="font-body-md text-body-md text-on-surface-variant mt-2">${d.range}</p>
+  `;
+}
+
+function switchMode(mode) {
+  const m1p = document.getElementById('mode1Panel');
+  const m2p = document.getElementById('mode2Panel');
+  const t1 = document.getElementById('mode1Tab');
+  const t2 = document.getElementById('mode2Tab');
+  const activeCls = 'bg-primary text-white border-primary shadow-sm';
+  const inactiveCls = 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary';
+  if (mode === 1) {
+    m1p.classList.remove('hidden');
+    m2p.classList.add('hidden');
+    t1.className = 'px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer ' + activeCls;
+    t2.className = 'px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer ' + inactiveCls;
+  } else {
+    m1p.classList.add('hidden');
+    m2p.classList.remove('hidden');
+    t1.className = 'px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer ' + inactiveCls;
+    t2.className = 'px-6 py-2.5 rounded-full font-label-md text-label-md border transition-all cursor-pointer ' + activeCls;
+  }
+}
+
+document.getElementById('wakeTime').addEventListener('input', updateMode1);
+document.getElementById('bedTime').addEventListener('input', updateMode2);
+document.getElementById('ageGroup').addEventListener('change', updateAge);
+document.getElementById('mode1Tab').addEventListener('click', () => switchMode(1));
+document.getElementById('mode2Tab').addEventListener('click', () => switchMode(2));
+
+updateMode1();
+updateMode2();
+updateAge();
+</script>
+</body>
+</html>
